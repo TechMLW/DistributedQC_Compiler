@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scqr"
+version = "0.1.0"
+description = "Selective Congestion-Triggered Qubit Rerouting (SCQR): a research framework for distributed quantum circuit execution"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "qiskit>=1.2",
+    "qiskit-aer>=0.15",
+    "networkx>=3.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "sequence>=1.2",   # SeQUeNCe: open-source discrete-event quantum-network simulator (default backend)
+]
+
+[project.optional-dependencies]
+# Optional alternative network-simulation backend. NetSquid is distributed from
+# https://pypi.netsquid.org and requires (free) registration credentials. Install it with:
+#   pip install --extra-index-url https://<user>:<pass>@pypi.netsquid.org netsquid
+netsquid = ["netsquid>=1.1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+scqr = "scqr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "netsquid: test requires the NetSquid package",
+    "slow: longer-running test (statistical simulation or experiment run)",
+]

@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCQR Dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0; --surface-1: #fcfcfb; --surface-2: #ffffff; --border: #e2e0da;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #85837d; --grid: #e7e5e0;
+  --accent: #2a78d6; --critical: #d03b3b; --good: #0ca30c; --warning: #fab219;
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a; --series-4: #eda100;
+  --series-5: #e87ba4; --series-6: #008300; --series-7: #4a3aa7; --series-8: #e34948;
+  --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95;
+  --sync: #85837d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #34332f;
+    --text-primary: #ffffff; --text-secondary: #c3c2b7; --text-muted: #8f8e86; --grid: #2e2d2a;
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+    --seq-1: #1c3350; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #6da7ec; --seq-6: #9ec5f4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #121211; --surface-1: #1a1a19; --surface-2: #222220; --border: #34332f;
+  --text-primary: #ffffff; --text-secondary: #c3c2b7; --text-muted: #8f8e86; --grid: #2e2d2a;
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-5: #d55181; --series-6: #008300; --series-7: #9085e9; --series-8: #e66767;
+  --seq-1: #1c3350; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #6da7ec; --seq-6: #9ec5f4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); scrollbar-color: var(--border) var(--surface-0);
+       font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border);
+         background: var(--surface-1); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+header .sub { color: var(--text-secondary); font-size: 13px; }
+header .spacer { flex: 1; }
+#status { font-size: 13px; color: var(--text-secondary); }
+.layout { display: grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 56px); }
+aside { border-right: 1px solid var(--border); background: var(--surface-1); padding: 14px 16px 40px;
+        scrollbar-color: var(--border) var(--surface-1);
+        overflow-y: auto; max-height: calc(100vh - 56px); position: sticky; top: 56px; }
+main { padding: 16px 20px 60px; min-width: 0; }
+fieldset { border: 1px solid var(--border); border-radius: 8px; margin: 0 0 12px; padding: 8px 10px 10px; }
+legend { font-size: 12px; font-weight: 650; color: var(--text-secondary); padding: 0 4px;
+         text-transform: uppercase; letter-spacing: .04em; }
+label { display: block; font-size: 12px; color: var(--text-secondary); margin: 6px 0 2px; }
+input, select, textarea { width: 100%; font: inherit; font-size: 13px; color: var(--text-primary);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; }
+textarea { font-family: ui-monospace, monospace; font-size: 12px; min-height: 64px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.checks { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.checks label { display: flex; align-items: center; gap: 5px; margin: 0; color: var(--text-primary); font-size: 13px; }
+.checks input { width: auto; }
+.swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+button { font: inherit; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2);
+         color: var(--text-primary); padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: transparent; width: 100%; padding: 9px; font-weight: 600; }
+button:disabled { opacity: .55; cursor: progress; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none;
+               color: var(--text-secondary); padding: 8px 12px; }
+.tabs button.active { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+.muted { color: var(--text-muted); font-size: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+td.best { font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.kpi .k { font-size: 12px; color: var(--text-secondary); }
+.kpi .v { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .p { font-size: 12px; color: var(--text-muted); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin: 4px 0 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.toolbar select { width: auto; }
+.explain { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; background: var(--surface-2);
+           border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 8px 0; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--border);
+       color: var(--text-secondary); margin-right: 6px; }
+.tag.applied { border-color: var(--series-3); color: var(--series-3); }
+.tag.crit { border-color: var(--critical); color: var(--critical); }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.tooltip { position: fixed; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border);
+           border-radius: 8px; padding: 7px 9px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+           max-width: 340px; z-index: 50; display: none; white-space: pre-line; }
+.empty { color: var(--text-muted); padding: 40px; text-align: center; }
+.error { color: var(--critical); white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+.oplist { max-height: 460px; overflow-y: auto; font-size: 12px; }
+.oplist div { padding: 3px 6px; border-radius: 5px; cursor: pointer; }
+.oplist div:hover, .oplist div.sel { background: var(--surface-2); }
+.filelist { max-height: 210px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px;
+            background: var(--surface-2); margin-top: 4px; }
+.filelist label { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 12px; color: var(--text-primary); }
+.filelist input { width: auto; }
+.filelist .muted { margin-left: auto; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--surface-2); }
+.circuitbar { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.circuitbar select { width: auto; max-width: 420px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside { position: static; max-height: none; }
+  .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SCQR Dashboard</h1>
+  <span class="sub">Selective Congestion-Triggered Qubit Rerouting</span>
+  <span class="spacer"></span>
+  <span id="status">Loading options…</span>
+  <button id="theme" title="Toggle light / dark">◐</button>
+</header>
+<div class="layout">
+<aside>
+  <form id="form" onsubmit="return false">
+    <fieldset><legend>Workload</legend>
+      <label for="srcType">Source</label>
+      <select id="srcType">
+        <option value="demo">Deterministic demo</option>
+        <option value="workload">Workload generator</option>
+        <option value="example">Example file</option>
+        <option value="qasm">OpenQASM 2 / 3</option>
+        <option value="multi">Multiple circuits (files / OpenQASM)</option>
+        <option value="stream">Job stream (arrivals over time)</option>
+      </select>
+      <div id="srcFields"></div>
+    </fieldset>
+    <fieldset id="hwSet"><legend>Hardware &amp; network</legend>
+      <div class="row2"><div><label>QPUs</label><input id="qpus.count" type="number" min="1"></div>
+        <div><label>Qubits / QPU</label><input id="qpus.qubits_per_qpu" type="number" min="1"></div></div>
+      <div class="row2"><div><label>Comm qubits</label><input id="qpus.communication_qubits" type="number" min="0"></div>
+        <div><label>Topology</label><select id="network.topology"></select></div></div>
+      <div class="row2"><div><label>Link capacity min</label><input id="network.link_capacity.min" type="number" min="0"></div>
+        <div><label>max</label><input id="network.link_capacity.max" type="number" min="0"></div></div>
+      <div class="row2"><div><label>Latency min</label><input id="network.latency.min" type="number" min="0"></div>
+        <div><label>max</label><input id="network.latency.max" type="number" min="0"></div></div>
+      <div class="row2"><div><label>Density (random)</label><input id="network.density" type="number" step="0.05" min="0" max="1"></div>
+        <div><label>Partitioner</label><select id="partitioning.method"></select></div></div>
+    </fieldset>
+    <fieldset><legend>Algorithm</legend>
+      <div class="row2"><div><label>Congestion threshold</label><input id="congestion.threshold" type="number" step="0.05" min="0.05" max="1"></div>
+        <div><label>EPR generation time</label><input id="timing.epr_generation" type="number" min="0"></div></div>
+      <div class="row2"><div><label>Master seed</label><input id="simulation.seed" type="number" min="0"></div>
+        <div><label>Mode</label><select id="mode"></select></div></div>
+      <label>Policies (identical inputs)</label>
+      <div class="checks" id="policies"></div>
+    </fieldset>
+    <fieldset><legend>Network dynamics &amp; runtime</legend>
+      <label for="events">Link events — one per line: <code>time a b down|up|capacity|latency [value]</code></label>
+      <textarea id="events" placeholder="30 0 2 down&#10;500 0 2 up"></textarea>
+      <div class="row2"><div><label>Random failure rate</label><input id="rf.rate" type="number" step="0.001" min="0" value="0"></div>
+        <div><label>Mean downtime</label><input id="rf.mean_downtime" type="number" min="1" value="200"></div></div>
+      <div class="row2"><div><label>EPR success prob.</label><input id="runtime.epr_success_probability" type="number" step="0.05" min="0.01" max="1"></div>
+        <div><label>Runtime reroute on</label><select id="runtime.reroute_trigger"><option>blocked</option><option>congestion</option></select></div></div>
+      <p class="muted">Announced events are known to the planner; random failures only happen during
+        <code>runtime_simulation</code>.</p>
+    </fieldset>
+    <button class="primary" id="run">Run</button>
+  </form>
+</aside>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"><div class="empty">Configure a workload on the left and press <b>Run</b>.</div></div>
+</main>
+</div>
+<div class="tooltip" id="tip"></div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const METHOD_COLOR = { static: "var(--series-1)", global: "var(--series-2)", scqr: "var(--series-3)" };
+const KIND_COLOR = { local: "var(--series-1)", remote: "var(--series-2)", move: "var(--series-3)", sync: "var(--sync)" };
+let OPTS = null, DATA = null, BATCH = null, TAB = "overview";
+const state = { policy: null, selectedOp: null, timelineSource: "plan" };
+
+// ---------------------------------------------------------------- theme
+$("theme").onclick = () => {
+  const cur = document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("scqr-theme", document.documentElement.dataset.theme); } catch (e) {}
+};
+try { const t = localStorage.getItem("scqr-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+// ---------------------------------------------------------------- tooltip
+const tip = $("tip");
+function showTip(ev, text) { tip.textContent = text; tip.style.display = "block";
+  const x = Math.min(ev.clientX + 14, innerWidth - 360), y = Math.min(ev.clientY + 14, innerHeight - 160);
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip() { tip.style.display = "none"; }
+function hover(el, textFn) { el.addEventListener("mousemove", (e) => showTip(e, textFn())); el.addEventListener("mouseleave", hideTip); }
+
+// ---------------------------------------------------------------- svg helpers
+const NS = "http://www.w3.org/2000/svg";
+function svg(w, h) { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  s.setAttribute("width", "100%"); s.style.maxHeight = (h + 10) + "px"; return s; }
+function el(tag, attrs = {}, parent = null) { const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function fmt(v) { if (v === null || v === undefined) return "–"; if (typeof v === "boolean") return v ? "yes" : "no";
+  if (typeof v !== "number") return String(v); if (Math.abs(v) >= 1e300) return "∞";
+  if (Number.isInteger(v)) return v.toLocaleString(); return Math.abs(v) < 10 ? v.toFixed(3) : v.toFixed(1); }
+function seqColor(u) { const steps = ["--seq-1", "--seq-2", "--seq-3", "--seq-4", "--seq-5", "--seq-6"];
+  const i = Math.max(0, Math.min(steps.length - 1, Math.round(u * (steps.length - 1)))); return `var(${steps[i]})`; }
+
+// ---------------------------------------------------------------- form
+async function init() {
+  const r = await fetch("/api/options"); OPTS = await r.json();
+  for (const t of OPTS.topologies) $("network.topology").add(new Option(t, t));
+  for (const p of OPTS.partitioners) $("partitioning.method").add(new Option(p, p));
+  for (const m of OPTS.modes) $("mode").add(new Option(m, m));
+  $("mode").value = "routing_plus_schedule";
+  for (const [k, v] of Object.entries(OPTS.defaults)) if ($(k)) $(k).value = v;
+  $("policies").innerHTML = OPTS.policies.map(p =>
+    `<label><input type="checkbox" value="${p}" checked><span class="swatch" style="background:${METHOD_COLOR[p]}"></span>${p}</label>`).join("");
+  $("srcType").onchange = renderSource; renderSource();
+  $("status").textContent = "Ready";
+}
+function workloadSelect(id, selected) {
+  return `<label>Workload</label><select id="${id}">${Object.keys(OPTS.workloads).map(w =>
+    `<option ${w === selected ? "selected" : ""}>${w}</option>`).join("")}</select><div id="${id}Params"></div>`;
+}
+function renderParams(selId) {
+  const w = $(selId).value, params = OPTS.workloads[w];
+  $(selId + "Params").innerHTML = Object.entries(params).filter(([k]) => k !== "measure").map(([k, v]) =>
+    `<label>${k}</label><input data-param="${k}" value="${v}">`).join("") || '<p class="muted">no parameters</p>';
+}
+function renderSource() {
+  const t = $("srcType").value, f = $("srcFields");
+  $("hwSet").style.opacity = t === "demo" ? .55 : 1;
+  if (t === "demo") f.innerHTML = `<label>Demo</label><select id="demo">${OPTS.demos.map(d => `<option>${d}</option>`).join("")}</select>
+      <p class="muted">Demos use their own fixed topology and partition; hardware fields are ignored.</p>`;
+  else if (t === "workload") { f.innerHTML = workloadSelect("wl", "communication_pairs"); $("wl").onchange = () => renderParams("wl"); renderParams("wl"); }
+  else if (t === "example") f.innerHTML = `<label>Example</label><select id="ex">${OPTS.examples.map(e => `<option>${e}</option>`).join("")}</select>`;
+  else if (t === "qasm") f.innerHTML = `<label>OpenQASM</label><textarea id="qasm" rows="8">OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[6]; creg c[6];
+h q[0]; cx q[0],q[3]; cx q[1],q[4]; cx q[2],q[5];
+cx q[3],q[1]; measure q -> c;</textarea>`;
+  else if (t === "multi") {
+    f.innerHTML = `<label>Circuits (examples/ and examples/circuits/)</label>
+      <div class="toolbar" style="margin:2px 0"><button type="button" id="selAll">All</button><button type="button" id="selNone">None</button></div>
+      <div class="filelist" id="files">${OPTS.circuit_files.map((c, i) =>
+        `<label><input type="checkbox" data-file="${c.file}" data-name="${c.name}" ${i < 4 ? "checked" : ""}>${c.name}<span class="muted">${c.file}</span></label>`).join("")}</div>
+      <label>Extra OpenQASM programs (separate programs with a line <code>---</code>)</label>
+      <textarea id="mqasm" rows="5" placeholder="OPENQASM 2.0; ...&#10;---&#10;OPENQASM 3.0; ..."></textarea>
+      <div class="checks"><label><input type="checkbox" id="together">Run together on one shared system</label></div>
+      <label>Arrival gap (together)</label><input id="gap" type="number" min="0" value="0">`;
+    $("selAll").onclick = () => $("files").querySelectorAll("input").forEach(i => i.checked = true);
+    $("selNone").onclick = () => $("files").querySelectorAll("input").forEach(i => i.checked = false);
+  }
+  else { f.innerHTML = workloadSelect("swl", "communication_pairs") +
+      `<div class="row2"><div><label>Jobs</label><input id="jobs" type="number" value="6" min="1"></div>
+       <div><label>Arrival rate</label><input id="rate" type="number" step="0.005" value="0.01"></div></div>`;
+    $("swl").onchange = () => renderParams("swl"); renderParams("swl");
+    for (const [k, v] of Object.entries({ num_qubits: 8, num_pairs: 10 })) { const i = f.querySelector(`[data-param=${k}]`); if (i) i.value = v; } }
+}
+function paramsOf(container) { const out = {}; container.querySelectorAll("[data-param]").forEach(i => out[i.dataset.param] = i.value); return out; }
+function buildRequest() {
+  const t = $("srcType").value; let source;
+  if (t === "demo") source = { type: "demo", name: $("demo").value };
+  else if (t === "workload") source = { type: "workload", name: $("wl").value, params: paramsOf($("wlParams")) };
+  else if (t === "example") source = { type: "example", name: $("ex").value };
+  else if (t === "qasm") source = { type: "qasm", qasm: $("qasm").value };
+  else if (t === "multi") {
+    const checked = [...$("files").querySelectorAll("input:checked")];
+    source = { type: "multi", files: [...new Set(checked.map(i => i.dataset.file))], names: checked.map(i => i.dataset.name),
+               qasm: $("mqasm").value, together: $("together").checked, arrival_gap: Number($("gap").value) || 0 };
+  }
+  else source = { type: "stream", name: $("swl").value, params: paramsOf($("swlParams")), jobs: +$("jobs").value, arrival_rate: +$("rate").value };
+  const cfg = {};
+  for (const id of ["qpus.count", "qpus.qubits_per_qpu", "qpus.communication_qubits", "network.link_capacity.min",
+    "network.link_capacity.max", "network.latency.min", "network.latency.max", "network.density",
+    "congestion.threshold", "timing.epr_generation", "simulation.seed", "runtime.epr_success_probability"]) {
+    const v = $(id).value; if (v !== "") cfg[id] = Number(v); }
+  for (const id of ["network.topology", "partitioning.method", "runtime.reroute_trigger"]) cfg[id] = $(id).value;
+  const events = $("events").value.split("\n").map(s => s.trim()).filter(Boolean).map(line => {
+    const [time, a, b, type, value] = line.split(/[\s,]+/);
+    const e = { time: Number(time), link: [Number(a), Number(b)], type }; if (value !== undefined) e.value = Number(value); return e; });
+  if (events.length) cfg["dynamics.events"] = events;
+  const rate = Number($("rf.rate").value);
+  if (rate > 0) cfg["dynamics.random_failures"] = { rate, mean_downtime: Number($("rf.mean_downtime").value), horizon: 100000 };
+  const policies = [...$("policies").querySelectorAll("input:checked")].map(i => i.value);
+  return { source, config: cfg, policies, mode: $("mode").value };
+}
+$("run").onclick = async () => {
+  const req = buildRequest(); $("run").disabled = true; $("status").textContent = "Running…";
+  try {
+    const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req) });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.error + (body.trace ? "\n\n" + body.trace : ""));
+    state.policy = body.policies.includes("scqr") ? "scqr" : body.policies[0]; state.selectedOp = null;
+    if (body.kind === "batch") {
+      BATCH = body; const firstOk = body.circuits.findIndex(c => c.results); selectCircuit(firstOk < 0 ? 0 : firstOk); TAB = "circuits";
+      const nFail = body.circuits.filter(c => !c.results).length;
+      $("status").textContent = `Done in ${body.elapsed_seconds.toFixed(2)} s · ${body.circuits.length} circuits` + (nFail ? ` (${nFail} failed)` : "") + ` · mode ${body.mode}`;
+    } else {
+      BATCH = null; DATA = body;
+      $("status").textContent = `Done in ${body.elapsed_seconds.toFixed(2)} s · mode ${body.mode}`;
+    }
+    if (!tabsFor().includes(TAB)) TAB = "overview";
+    render();
+  } catch (e) {
+    $("status").textContent = "Error"; $("view").innerHTML = `<div class="card"><h3>Run failed</h3><div class="error"></div></div>`;
+    $("view").querySelector(".error").textContent = e.message;
+  } finally { $("run").disabled = false; }
+};
+
+// ---------------------------------------------------------------- tabs
+function selectCircuit(i) {
+  state.circuit = i; state.selectedOp = null;
+  const c = BATCH.circuits[i];
+  DATA = c.results ? { kind: "circuit", results: c.results, topology: c.topology, policies: BATCH.policies,
+                       mode: BATCH.mode, elapsed_seconds: BATCH.elapsed_seconds } : null;
+}
+function tabsFor() {
+  const pre = BATCH ? ["circuits"] : [];
+  if (!DATA) return pre;
+  const t = [...pre, "overview", "topology", "timeline", "utilization", "decisions"];
+  const anySim = Object.values(DATA.results).some(r => r.network || r.runtime);
+  if (anySim) t.push("simulation");
+  if (DATA.kind === "stream") t.push("jobs");
+  return t;
+}
+function render() {
+  const tabs = tabsFor();
+  $("tabs").innerHTML = tabs.map(t => `<button class="${t === TAB ? "active" : ""}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { TAB = b.dataset.t; render(); });
+  const v = $("view"); v.innerHTML = "";
+  if (BATCH && TAB !== "circuits") {   // which circuit of the batch the detail tabs show
+    const bar = document.createElement("div"); bar.className = "circuitbar";
+    bar.innerHTML = `<label style="margin:0">Circuit</label><select>${BATCH.circuits.map((c, i) =>
+      `<option value="${i}" ${i === state.circuit ? "selected" : ""} ${c.results ? "" : "disabled"}>${c.name}${c.results ? "" : " (failed)"}</option>`).join("")}</select>
+      <span class="muted">${state.circuit + 1} of ${BATCH.circuits.length}</span>`;
+    bar.querySelector("select").onchange = (e) => { selectCircuit(Number(e.target.value)); render(); };
+    v.appendChild(bar);
+  }
+  ({ circuits: circuitsView, overview, topology: topologyView, timeline, utilization, decisions, simulation, jobs: jobsView })[TAB](v);
+}
+function circuitsView(v) {
+  const keys = [["total_operations", "Ops"], ["remote_operations", "Remote"], ["makespan", "Makespan"],
+    ["rerouted_operations", "Rerouted"], ["deferred_operations", "Deferred"], ["capacity_violations", "Violations"],
+    ["validation_passed", "Valid"]];
+  const c = card(v, `All circuits (${BATCH.circuits.length})`,
+    "Each circuit ran on its own system with the same configuration and seed; every policy saw identical inputs. Click a row for details.");
+  let h = `<table><thead><tr><th>Circuit</th><th>Policy</th>${keys.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>`;
+  BATCH.circuits.forEach((ci, i) => {
+    if (!ci.results) { h += `<tr><td>${ci.name}</td><td colspan="${keys.length + 1}" style="text-align:left;color:var(--critical)">failed: ${ci.error}</td></tr>`; return; }
+    BATCH.policies.forEach((p, j) => {
+      const m = ci.results[p].metrics;
+      h += `<tr class="clickable" data-i="${i}" data-p="${p}"><td>${j === 0 ? ci.name : ""}</td><td><span class="swatch" style="background:${METHOD_COLOR[p]}"></span> ${p}</td>${keys.map(([k]) => `<td>${fmt(m[k])}</td>`).join("")}</tr>`;
+    });
+  });
+  c.innerHTML += h + "</tbody></table>";
+  c.querySelectorAll("tr.clickable").forEach(tr => tr.onclick = () => {
+    selectCircuit(Number(tr.dataset.i)); state.policy = tr.dataset.p; TAB = "overview"; render(); });
+  if (BATCH.policies.length > 1) {
+    const b = card(v, "Makespan per circuit", "One bar per policy.");
+    BATCH.circuits.filter(ci => ci.results).forEach(ci =>
+      barChart(b, ci.name, BATCH.policies.map(p => [p, ci.results[p].metrics.makespan || 0])));
+  }
+}
+function policyPicker(container, onChange) {
+  const bar = document.createElement("div"); bar.className = "toolbar";
+  bar.innerHTML = `<label style="margin:0">Policy</label><select>${DATA.policies.map(p => `<option ${p === state.policy ? "selected" : ""}>${p}</option>`).join("")}</select>`;
+  bar.querySelector("select").onchange = (e) => { state.policy = e.target.value; state.selectedOp = null; onChange(); };
+  container.appendChild(bar); return bar;
+}
+function card(container, title, note) { const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = `<h3>${title}</h3>` + (note ? `<div class="muted" style="margin:-4px 0 8px">${note}</div>` : ""); container.appendChild(c); return c; }
+
+// ---------------------------------------------------------------- overview
+const METRIC_ROWS = {
+  circuit: [["makespan", "Makespan", "lower"], ["remote_operations", "Remote operations"], ["congestion_events", "Congestion events", "lower"],
+    ["rerouted_operations", "Rerouted operations"], ["reconsidered_operations", "Operations reconsidered", "lower"],
+    ["deferred_operations", "Deferred operations", "lower"], ["total_defer_time", "Total defer time", "lower"],
+    ["max_queue_length", "Max queue length", "lower"], ["peak_utilization", "Peak committed utilization"],
+    ["average_utilization", "Average utilization"], ["total_latency", "Total remote latency", "lower"],
+    ["routing_overhead_hops", "Extra hops", "lower"], ["mean_route_fidelity", "Mean route fidelity", "higher"],
+    ["capacity_violations", "Capacity violations", "lower"], ["moved_qubits", "Moved qubits"],
+    ["validation_passed", "Qiskit validation"], ["netsim_simulated_makespan", "Simulated makespan (replay)", "lower"],
+    ["netsim_mean_epr_fidelity", "Measured EPR fidelity", "higher"], ["rt_makespan", "Runtime makespan", "lower"],
+    ["rt_reroutes", "Runtime reroutes"], ["rt_aborted_operations", "Runtime aborts"], ["rt_failed_attempts", "Failed EPR attempts"],
+    ["rt_total_admission_wait", "Runtime admission wait", "lower"], ["time_rerouting_s", "Rerouting wall-clock (s)", "lower"]],
+  stream: [["jobs", "Jobs"], ["makespan", "Makespan", "lower"], ["throughput", "Throughput (jobs / time)", "higher"],
+    ["mean_admission_wait", "Mean admission wait", "lower"], ["mean_turnaround", "Mean turnaround", "lower"],
+    ["max_turnaround", "Max turnaround", "lower"], ["remote_operations", "Remote operations"],
+    ["congestion_events", "Congestion events", "lower"], ["rerouted_operations", "Rerouted operations"],
+    ["deferred_operations", "Deferred operations", "lower"], ["total_defer_time", "Total defer time", "lower"],
+    ["peak_utilization", "Peak utilization"], ["capacity_violations", "Capacity violations", "lower"],
+    ["validation_passed", "Qiskit validation"], ["netsim_simulated_makespan", "Simulated makespan", "lower"]],
+};
+function overview(v) {
+  const rows = METRIC_ROWS[DATA.kind].filter(([k]) => DATA.policies.some(p => DATA.results[p].metrics[k] !== undefined));
+  const keyM = DATA.kind === "stream" ? ["makespan", "mean_turnaround", "total_defer_time", "rerouted_operations"]
+    : ["makespan", "total_defer_time", "rerouted_operations", "reconsidered_operations"];
+  const k = document.createElement("div"); k.className = "kpis"; v.appendChild(k);
+  for (const m of keyM) {
+    const label = (rows.find(r => r[0] === m) || [m, m])[1];
+    k.innerHTML += `<div class="kpi"><div class="k">${label}</div>` + DATA.policies.map(p =>
+      `<div class="p"><span class="swatch" style="background:${METHOD_COLOR[p]}"></span> ${p}: <b style="color:var(--text-primary)">${fmt(DATA.results[p].metrics[m])}</b></div>`).join("") + `</div>`;
+  }
+  const c = card(v, "Metric comparison", "Every policy received the same circuit, topology, initial mapping, seed and network dynamics. Bold = best where lower/higher is better.");
+  let h = `<table><thead><tr><th>Metric</th>${DATA.policies.map(p => `<th><span class="swatch" style="background:${METHOD_COLOR[p]}"></span> ${p}</th>`).join("")}</tr></thead><tbody>`;
+  for (const [key, label, better] of rows) {
+    const vals = DATA.policies.map(p => DATA.results[p].metrics[key]);
+    const nums = vals.filter(x => typeof x === "number");
+    const best = better && nums.length > 1 ? (better === "lower" ? Math.min(...nums) : Math.max(...nums)) : null;
+    h += `<tr><td>${label}</td>${vals.map(x => `<td class="${best !== null && x === best && nums.some(n => n !== best) ? "best" : ""}">${fmt(x)}</td>`).join("")}</tr>`;
+  }
+  c.innerHTML += h + "</tbody></table>";
+  const bars = card(v, "Key metrics", "One bar per policy; values labelled.");
+  for (const m of keyM) barChart(bars, (rows.find(r => r[0] === m) || [m, m])[1], DATA.policies.map(p => [p, DATA.results[p].metrics[m] || 0]));
+  const notes = DATA.policies.flatMap(p => (DATA.results[p].notes || []).map(n => `${p}: ${n}`));
+  if (notes.length) card(v, "Notes").innerHTML += notes.map(n => `<div class="muted">${n}</div>`).join("");
+}
+function barChart(container, title, items) {
+  const W = 620, rowH = 22, H = items.length * rowH + 26, max = Math.max(1e-9, ...items.map(i => i[1]));
+  const s = svg(W, H); container.appendChild(s);
+  txt(s, 0, 14, title, { style: "font-weight:600;fill:var(--text-primary);font-size:12px" });
+  items.forEach(([p, val], i) => {
+    const y = 22 + i * rowH, w = Math.max(2, (W - 190) * val / max);
+    txt(s, 0, y + 13, p);
+    const r = el("rect", { x: 70, y: y + 3, width: w, height: 14, rx: 4, fill: METHOD_COLOR[p] }, s);
+    hover(r, () => `${p}\n${title}: ${fmt(val)}`);
+    txt(s, 76 + w, y + 14, fmt(val), { style: "fill:var(--text-primary)" });
+  });
+}
+
+// ---------------------------------------------------------------- topology
+function topologyView(v) {
+  policyPicker(v, render);
+  const res = DATA.results[state.policy], T = DATA.topology;
+  const wrap = document.createElement("div"); wrap.className = "grid2"; v.appendChild(wrap);
+  const c = card(wrap, "QPU network", "Link colour = peak projected utilization seen by the detector (darker = higher); red dashed = congested (≥ threshold). Click an operation to see its route.");
+  const side = card(wrap, "Remote operations");
+  const W = 640, H = 430, pad = 50;
+  const xs = T.qpus.map(q => q.x), ys = T.qpus.map(q => q.y);
+  const sx = (x) => pad + (x - Math.min(...xs)) / Math.max(1e-9, Math.max(...xs) - Math.min(...xs)) * (W - 2 * pad);
+  const sy = (y) => pad + (y - Math.min(...ys)) / Math.max(1e-9, Math.max(...ys) - Math.min(...ys)) * (H - 2 * pad);
+  const pos = Object.fromEntries(T.qpus.map(q => [q.id, [sx(q.x), sy(q.y)]]));
+  const s = svg(W, H); c.appendChild(s);
+  const peaks = res.projected_peaks || {};
+  const thr = Number($("congestion.threshold").value) || 0.6;
+  for (const l of T.links) {
+    const key = `link:${Math.min(l.a, l.b)}-${Math.max(l.a, l.b)}`, u = peaks[key] || 0, cong = u >= thr;
+    const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b];
+    el("line", { x1, y1, x2, y2, stroke: "var(--surface-1)", "stroke-width": 9 }, s);
+    const ln = el("line", { x1, y1, x2, y2, stroke: cong ? "var(--critical)" : (u > 0 ? seqColor(Math.min(u, 1)) : "var(--grid)"),
+      "stroke-width": 4, "stroke-dasharray": cong ? "7 4" : "", "stroke-linecap": "round" }, s);
+    hover(ln, () => `${key}\ncapacity ${l.capacity}, latency ${fmt(l.latency)}\nEPR fidelity ${fmt(l.fidelity)}\npeak projected utilization ${fmt(u)}${cong ? " (congested)" : ""}`);
+    txt(s, (x1 + x2) / 2, (y1 + y2) / 2 - 6, `c${l.capacity}` + (cong ? ` U=${fmt(u)}` : ""), { "text-anchor": "middle", style: cong ? "fill:var(--critical);font-weight:600" : "" });
+  }
+  const routeLayer = el("g", {}, s);
+  const mapping = res.final_mapping || {};
+  for (const q of T.qpus) {
+    const [x, y] = pos[q.id];
+    const node = el("circle", { cx: x, cy: y, r: 20, fill: "var(--accent)", stroke: "var(--surface-1)", "stroke-width": 3 }, s);
+    txt(s, x, y + 4, `Q${q.id}`, { "text-anchor": "middle", style: "fill:#fff;font-weight:600" });
+    const qs = Object.entries(mapping).filter(([, e]) => e.qpu === q.id).map(([l]) => "q" + l);
+    if (qs.length) txt(s, x, y + 34, qs.join(" "), { "text-anchor": "middle" });
+    hover(node, () => `QPU${q.id}\ndata qubits ${q.qubits}, comm qubits ${q.comm}\nlogical: ${qs.join(", ") || "none"}`);
+  }
+  const ops = res.operations.filter(o => o.route && o.route.length > 1);
+  side.innerHTML += `<div class="legend"><span><span class="swatch" style="background:var(--series-3)"></span>reserved route</span><span><span class="swatch" style="background:var(--critical)"></span>initial (if rerouted)</span></div>`;
+  const list = document.createElement("div"); list.className = "oplist"; side.appendChild(list);
+  if (!ops.length) list.innerHTML = '<div class="muted">No remote operations (all interactions are local).</div>';
+  for (const o of ops) {
+    const d = document.createElement("div");
+    d.innerHTML = `${o.rerouted ? '<span class="tag applied">rerouted</span>' : ""}${o.deferred ? '<span class="tag crit">deferred</span>' : ""}#${o.id} ${o.label}<br><span class="muted">${o.route.join("→")}</span>`;
+    d.onclick = () => { state.selectedOp = o.id; list.querySelectorAll("div").forEach(x => x.classList.remove("sel")); d.classList.add("sel"); drawRoute(o); };
+    list.appendChild(d);
+  }
+  function drawRoute(o) {
+    routeLayer.innerHTML = "";
+    const path = (nodes, color, dash, w) => { for (let i = 0; i + 1 < nodes.length; i++) { const [x1, y1] = pos[nodes[i]], [x2, y2] = pos[nodes[i + 1]];
+      el("line", { x1, y1, x2, y2, stroke: color, "stroke-width": w, "stroke-dasharray": dash, "stroke-linecap": "round", opacity: .9 }, routeLayer); } };
+    if (o.rerouted && o.initial_route) path(o.initial_route, "var(--critical)", "4 4", 3);
+    path(o.route, "var(--series-3)", "", 6);
+  }
+}
+
+// ---------------------------------------------------------------- timeline (Gantt)
+function timeline(v) {
+  const bar = policyPicker(v, render);
+  const res = DATA.results[state.policy];
+  if (res.runtime_operations) {
+    const sel = document.createElement("select");
+    sel.innerHTML = `<option value="plan">Execution plan</option><option value="runtime">Runtime execution</option>`;
+    sel.value = state.timelineSource; sel.onchange = () => { state.timelineSource = sel.value; render(); };
+    bar.append("Show", sel);
+  }
+  const useRt = res.runtime_operations && state.timelineSource === "runtime";
+  const ops = useRt ? res.runtime_operations.map(o => ({ ...res.operations.find(p => p.id === o.id), start: o.start, end: o.end }))
+                    : res.operations;
+  const c = card(v, useRt ? "Runtime execution timeline" : "Execution plan timeline",
+    "One row per logical qubit. Hatched = deferred, outlined = rerouted. Hover for details.");
+  c.innerHTML += `<div class="legend">${Object.entries(KIND_COLOR).map(([k, col]) => `<span><span class="swatch" style="background:${col}"></span>${k}</span>`).join("")}
+    <span><svg width="14" height="10"><rect width="14" height="10" fill="url(#hatchL)" stroke="var(--text-secondary)"/></svg>deferred</span>
+    <span><span class="swatch" style="outline:2px solid var(--text-primary)"></span>rerouted</span></div>`;
+  const qubits = [...new Set(ops.flatMap(o => o.qubits))].sort((a, b) => a - b).slice(0, 60);
+  const end = Math.max(1, ...ops.map(o => o.end || 0)), W = 900, L = 46, rowH = 16, H = qubits.length * rowH + 30;
+  const s = svg(W, H); c.appendChild(s);
+  const defs = el("defs", {}, s), pat = el("pattern", { id: "hatchL", patternUnits: "userSpaceOnUse", width: 5, height: 5, patternTransform: "rotate(45)" }, defs);
+  el("rect", { width: 5, height: 5, fill: "var(--series-2)" }, pat); el("line", { x1: 0, y1: 0, x2: 0, y2: 5, stroke: "var(--surface-1)", "stroke-width": 2 }, pat);
+  const x = (t) => L + (W - L - 10) * t / end;
+  for (let i = 0; i <= 5; i++) { const t = end * i / 5; el("line", { x1: x(t), x2: x(t), y1: 0, y2: H - 18, stroke: "var(--grid)" }, s); txt(s, x(t), H - 4, fmt(t), { "text-anchor": "middle" }); }
+  qubits.forEach((q, i) => txt(s, 4, i * rowH + 12, "q" + q));
+  for (const o of ops) {
+    if (o.kind === "sync" || o.end === undefined) continue;
+    for (const q of o.qubits) {
+      const i = qubits.indexOf(q); if (i < 0) continue;
+      const r = el("rect", { x: x(o.start), y: i * rowH + 2, width: Math.max(1.5, x(o.end) - x(o.start)), height: rowH - 4, rx: 3,
+        fill: o.deferred && o.kind === "remote" ? "url(#hatchL)" : KIND_COLOR[o.kind] || "var(--sync)",
+        stroke: o.rerouted ? "var(--text-primary)" : "none", "stroke-width": 1.5 }, s);
+      hover(r, () => `#${o.id} ${o.label}\n${o.kind}${o.condition ? " (conditional)" : ""}${o.job !== undefined ? `, job ${o.job}` : ""}\n[${fmt(o.start)}, ${fmt(o.end)})` +
+        (o.route ? `\nroute ${o.route.join("→")}` : "") + (o.rerouted ? `\ninitial ${o.initial_route.join("→")}` : "") + (o.deferred ? `\ndeferred (ready ${fmt(o.ready)})` : ""));
+    }
+  }
+}
+
+// ---------------------------------------------------------------- utilization
+function utilization(v) {
+  policyPicker(v, render);
+  const res = DATA.results[state.policy], thr = Number($("congestion.threshold").value) || 0.6;
+  const entries = Object.entries(res.utilization || {}).map(([r, pts]) => [r, pts, pts.reduce((a, [, u]) => Math.max(a, u), 0)])
+    .sort((a, b) => b[2] - a[2]).slice(0, 12);
+  const c = card(v, "Committed utilization over time", `Most loaded link / communication resources. Dashed = congestion threshold (${thr}), dotted = capacity. Hover for values.`);
+  if (!entries.length) { c.innerHTML += '<div class="muted">No communication resources were used.</div>'; return; }
+  const end = Math.max(...entries.flatMap(([, pts]) => pts.map(p => p[0])), 1);
+  for (const [name, pts, peak] of entries) {
+    const W = 900, H = 74, L = 90, top = 6, ih = 52, x = (t) => L + (W - L - 10) * t / end, y = (u) => top + ih * (1 - Math.min(u, 1.1) / 1.1);
+    const s = svg(W, H); c.appendChild(s);
+    txt(s, 0, top + 18, name, { style: "fill:var(--text-primary);font-weight:600" }); txt(s, 0, top + 34, "peak " + fmt(peak));
+    el("line", { x1: L, x2: W - 10, y1: y(1), y2: y(1), stroke: "var(--critical)", "stroke-dasharray": "2 3" }, s);
+    el("line", { x1: L, x2: W - 10, y1: y(thr), y2: y(thr), stroke: "var(--text-muted)", "stroke-dasharray": "6 4" }, s);
+    el("line", { x1: L, x2: W - 10, y1: y(0), y2: y(0), stroke: "var(--grid)" }, s);
+    let d = ""; pts.forEach(([t, u], i) => { const nx = i + 1 < pts.length ? pts[i + 1][0] : end; d += `${i ? "L" : "M"}${x(t)},${y(u)} L${x(nx)},${y(u)} `; });
+    el("path", { d, fill: "none", stroke: "var(--series-1)", "stroke-width": 2 }, s);
+    const cross = el("line", { y1: top, y2: top + ih, stroke: "var(--text-muted)", visibility: "hidden" }, s);
+    const hit = el("rect", { x: L, y: 0, width: W - L - 10, height: H, fill: "transparent" }, s);
+    hit.addEventListener("mousemove", (ev) => { const b = s.getBoundingClientRect(), t = ((ev.clientX - b.left) * W / b.width - L) / (W - L - 10) * end;
+      let u = 0; for (const [pt, pu] of pts) if (pt <= t) u = pu; cross.setAttribute("x1", x(t)); cross.setAttribute("x2", x(t)); cross.setAttribute("visibility", "visible");
+      showTip(ev, `${name}\nt = ${fmt(t)}\nutilization ${fmt(u)}`); });
+    hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  }
+}
+
+// ---------------------------------------------------------------- decisions
+function decisions(v) {
+  policyPicker(v, render);
+  const res = DATA.results[state.policy];
+  const bar = document.createElement("div"); bar.className = "toolbar";
+  bar.innerHTML = `<label style="margin:0">Show</label><select id="dk"><option value="reroutes">Applied reroutes</option><option value="all">All rerouting evaluations</option>
+    <option value="events">Congestion events</option><option value="deferrals">Deferrals</option>${res.runtime ? '<option value="runtime">Runtime decisions</option>' : ""}</select>`;
+  v.appendChild(bar);
+  const c = card(v, "Explanations"); const out = document.createElement("div"); c.appendChild(out);
+  const show = () => {
+    const k = $("dk").value; let items = [];
+    if (k === "events") items = res.congestion_events.map(e => [`${e.level}`, e.level === "CAPACITY_VIOLATION" ? "crit" : "", (e.job_id !== undefined ? `job ${e.job_id}: ` : "") + e.explanation]);
+    else if (k === "deferrals") items = res.deferrals.filter(d => d.defer_duration > 0).map(d => ["deferred", "crit", `${d.job_id !== undefined ? `job ${d.job_id}: ` : ""}Operation ${d.operation_id} (${d.label}) waited ${fmt(d.defer_duration)} (t=${fmt(d.ready)} → ${fmt(d.start)}, ${d.retries} placement attempts) because ${d.blocking}`]);
+    else if (k === "runtime") items = (res.runtime.runtime_decisions || []).map(d => [d.trigger, "applied", `Operation ${d.operation_id} (${d.label}) ${d.old_route} → ${d.new_route}\n${d.reason}`]);
+    else items = res.decisions.filter(d => k === "all" || d.applied).map(d => [d.applied ? "applied" : "kept", d.applied ? "applied" : "", (d.job_id !== undefined ? `job ${d.job_id}\n` : "") + d.explanation]);
+    out.innerHTML = items.length ? "" : '<div class="muted">Nothing to show for this policy.</div>';
+    for (const [tag, cls, text] of items.slice(0, 300)) { const d = document.createElement("div");
+      d.innerHTML = `<span class="tag ${cls}">${tag}</span>`; const p = document.createElement("div"); p.className = "explain"; p.textContent = text; d.appendChild(p); out.appendChild(d); }
+  };
+  $("dk").onchange = show; show();
+}
+
+// ---------------------------------------------------------------- simulation
+function simulation(v) {
+  const keysN = ["backend", "simulated_makespan", "planned_makespan", "operations_completed", "late_operations", "early_operations",
+    "events_processed", "epr_pairs_generated", "entanglement_swaps", "classical_messages", "mean_epr_fidelity", "min_epr_fidelity",
+    "max_analytic_fidelity_error", "runtime_seconds"];
+  const keysR = ["runtime_policy", "epr_success_probability", "runtime_makespan", "runtime_reroutes", "runtime_reconsidered_operations",
+    "aborted_operations", "attempts", "failed_attempts", "link_failures", "admission_waits", "total_admission_wait", "mean_epr_fidelity"];
+  for (const [title, field, keys, note] of [["Network simulation (plan replay)", "network", keysN, "Discrete-event replay of the execution plan with real entanglement states."],
+      ["Runtime execution (online SCQR)", "runtime", keysR, "Execution with stochastic entanglement, link failures and runtime rerouting."]]) {
+    const pols = DATA.policies.filter(p => DATA.results[p][field]);
+    if (!pols.length) continue;
+    const c = card(v, title, note);
+    let h = `<table><thead><tr><th>Statistic</th>${pols.map(p => `<th><span class="swatch" style="background:${METHOD_COLOR[p]}"></span> ${p}</th>`).join("")}</tr></thead><tbody>`;
+    for (const k of keys) if (pols.some(p => DATA.results[p][field][k] !== undefined)) h += `<tr><td>${k.replaceAll("_", " ")}</td>${pols.map(p => `<td>${fmt(DATA.results[p][field][k])}</td>`).join("")}</tr>`;
+    h += `<tr><td>occupancy violations</td>${pols.map(p => `<td>${fmt((DATA.results[p][field].occupancy_violations || []).length)}</td>`).join("")}</tr>`;
+    c.innerHTML += h + "</tbody></table>";
+  }
+}
+
+// ---------------------------------------------------------------- jobs
+function jobsView(v) {
+  const c = card(v, "Jobs", "Admission waits for free data qubits; turnaround = completion − arrival.");
+  for (const p of DATA.policies) {
+    const jobs = DATA.results[p].jobs;
+    c.innerHTML += `<h3 style="margin-top:12px"><span class="swatch" style="background:${METHOD_COLOR[p]}"></span> ${p}</h3>`;
+    c.innerHTML += `<table><thead><tr><th>Job / circuit</th><th>Arrival</th><th>Admission</th><th>End</th><th>Wait</th><th>Turnaround</th><th>Remote</th><th>Reroutes</th><th>Deferrals</th></tr></thead><tbody>` +
+      jobs.map(j => `<tr><td>${j.name}</td><td>${fmt(j.arrival)}</td><td>${fmt(j.admission)}</td><td>${fmt(j.end)}</td><td>${fmt(j.admission_wait)}</td><td>${fmt(j.turnaround)}</td><td>${j.remote_operations}</td><td>${j.rerouted_operations}</td><td>${j.deferred_operations}</td></tr>`).join("") + "</tbody></table>";
+  }
+  const t = card(v, "Turnaround per job");
+  const jobsN = DATA.results[DATA.policies[0]].jobs.length;
+  for (let i = 0; i < jobsN; i++) barChart(t, DATA.results[DATA.policies[0]].jobs[i].name, DATA.policies.map(p => [p, DATA.results[p].jobs[i].turnaround]));
+}
+
+init().catch(e => { $("status").textContent = "Failed to load options: " + e.message; });
+</script>
+</body>
+</html>

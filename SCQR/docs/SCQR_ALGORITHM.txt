@@ -1,0 +1,226 @@
+=============================================================================
+ SELECTIVE CONGESTION-TRIGGERED QUBIT ROUTING (SCQR)
+ Algorithm specification - single circuit and multiple circuits
+=============================================================================
+
+Notation
+--------
+  C            quantum circuit (list of operations o_1 .. o_m, kept distinct)
+  G = (V, E)   QPU network: V = QPUs, E = links
+  r            a resource: a link "link:a-b" (EPR-generation slots) or the
+               communication qubits of a QPU "comm:q"
+  Cap(r, t)    capacity of r at time t (0 while a link is down)
+  D(r, t)      demand on r at time t = sum of active reservations
+  U(r, t)      utilization = D(r, t) / Cap(r, t)
+  theta        congestion trigger (default 0.60)
+  pi(l)        QPU hosting logical qubit l (via logical -> physical -> QPU map)
+  p(o)         EPR pairs a remote op needs (CX/CZ/ECR = 1, SWAP = 2)
+  K            number of candidate paths per metric (default 3)
+
+Congestion levels:  U < theta NORMAL | theta <= U < 1 CONGESTED |
+                    U = 1 SATURATED  | U > 1 CAPACITY_VIOLATION (projected only)
+
+Invariant (never violated): a COMMITTED reservation state always has
+U(r, t) <= 1 for every resource r and time t.
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 1  PREPARE(C, G)
+-----------------------------------------------------------------------------
+ 1  ops  <- parse C into operations (unsupported gates decomposed one by one;
+            control flow flattened into conditional operations)
+ 2  DAG  <- dependencies between ops (qubit order, clbit order, barriers,
+            classical conditions)
+ 3  CG   <- logical communication graph (edge weight = number of 2-qubit
+            interactions between two logical qubits)
+ 4  if |qubits(C)| > total capacity of G and G is generated:
+        add QPUs until it fits                              (auto-scale)
+ 5  P    <- partition logical qubits onto QPUs, minimising
+            sum over (a,b) in CG of w(a,b) * hops(P(a), P(b))
+            subject to QPU capacities   (greedy + Kernighan-Lin refinement)
+ 6  M    <- map each logical qubit to a physical qubit of its QPU
+ 7  return ops, DAG, M
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 2  SCQR_PLAN(ops, DAG, M, G)      -- main planner, one circuit
+-----------------------------------------------------------------------------
+ 1  L <- empty reservation ledger (tentative + committed reservations)
+ 2  for each scheduling window W = next ASAP layer of DAG:
+ 3      -- (a) PROPOSE
+ 4      for each operation o in W:
+ 5          ready(o) <- max(end of predecessors, arrival of classical
+                          condition bits at the QPUs of o)
+ 6          if o is a 2-qubit gate and pi(a) != pi(b):          -- remote
+ 7              R0(o) <- shortest path pi(a) -> pi(b)            (candidate)
+ 8              add TENTATIVE demands of o on R0(o) at ready(o)  (Alg. 6)
+ 9          else:                                                 -- local
+10              add TENTATIVE local-gate demand at ready(o)
+11      -- (b) DETECT + SELECTIVELY REROUTE
+12      SELECTIVE_REROUTE(W, L)                                   (Alg. 3)
+13      -- (c) COMMIT (never above capacity)
+14      for o in W ordered by (ready(o), -criticality(o), id):
+15          if o's demands fit within committed capacity:
+16              COMMIT o
+17          else if a feasible alternative route exists now:
+18              switch o to the lowest-cost feasible route; COMMIT o
+19          else:
+20              DEFER(o)                                          (Alg. 5)
+21  validate: every op scheduled once, in dependency order, U <= 1 everywhere
+22  return execution plan (start, end, route, reservations of every op)
+
+ criticality(o) = longest nominal path from o to the end of the DAG.
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 3  SELECTIVE_REROUTE(W, L)        -- the SCQR step
+-----------------------------------------------------------------------------
+ 1  repeat (at most max_iterations times):
+ 2      -- Step 1: identify congested resources (projected, incl. tentative)
+ 3      E <- { r : max over pending intervals of U(r, t) >= theta }
+ 4      if E is empty: stop
+ 5      best <- none
+ 6      for each congested resource r in E (highest U first):
+ 7          -- Step 2: affected operations = pending ops using r at its peak
+ 8          A(r) <- { o in W : o has a tentative reservation on r active at
+                              the peak instant of r }
+ 9          -- Step 3: operations not in A(r) are NOT touched
+10          for each o in A(r) with reroutes(o) < max_reroutes (default 1):
+11              -- Step 4: alternatives
+12              Cand <- K-shortest paths (by hops and by latency, within
+                        max_extra_hops) U { shortest path avoiding r } U {R(o)}
+13              -- Step 5: evaluate every candidate with the objective J (Alg. 4)
+14              for each R in Cand: compute J(o, R) and feasible(o, R)
+15              Alt <- argmin J over feasible R != R(o)
+16              gain <- J(o, R(o)) - J(o, Alt)
+17              -- Step 6: keep the best (operation, route) over all affected ops
+18              if gain >= min_improvement (default 0.01) and
+                   (gain > best.gain or (gain == best.gain and
+                                         criticality(o) < criticality(best.o))):
+19                  best <- (o, Alt, gain)
+20      if best is none: stop          -- no feasible improving alternative
+21      -- Steps 7-9: release old tentative reservation, place new one, recompute U
+22      release tentative reservations of best.o on R(best.o)
+23      R(best.o) <- best.Alt; add tentative reservations on best.Alt
+24      reroutes(best.o) += 1
+25      record decision (old route, trigger resource, U before/after, all
+        candidates with their costs, chosen route, reason)
+26  -- Steps 10-11: only improving, feasible changes were kept; all other
+    -- operations kept their original routes.
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 4  OBJECTIVE  J(o, R)  and  feasible(o, R)
+-----------------------------------------------------------------------------
+ J(o,R) = w_c * Umax(R)              congestion: highest projected utilization
+                                     over every resource R uses (incl. o)
+        + w_l * (lat(R) - lat_min) / max(lat_min, 1)        extra latency
+        + w_h * (hops(R) - shortest_hops)                    extra hops
+        + w_e * (F_best - F(R)) / F_best                     fidelity loss
+        + w_t * (wait(R) + dur(R) - min completion) / max(dur_min, 1)
+                                                             time impact
+
+ default weights: w_c = 1.0, w_l = 0.25, w_h = 0.10, w_e = 0.50, w_t = 0.50
+ F(R)   = end-to-end EPR fidelity (Werner parameters multiplied across swaps)
+ wait(R)= how long R would have to wait to fit (computed for the current route,
+          so the objective compares "detour now" with "wait for the link")
+
+ feasible(o, R) during rerouting: R creates or worsens no overload compared
+ with the current route (shared endpoint resources are left to the commit
+ step, which enforces U <= 1 absolutely).
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 5  DEFER(o)
+-----------------------------------------------------------------------------
+ 1  T <- { ready(o) } U { every later time at which committed demand on o's
+                         resources decreases or capacity changes }
+ 2  for t in T in increasing order:
+ 3      among allowed routes (SCQR / global: candidates; static: initial route)
+        find the lowest-J route that fits within committed capacity at t
+ 4      if found: COMMIT o at start t on that route; record wait = t - ready(o)
+ 5           return
+ 6  error "o can never be placed" (demand exceeds every route's capacity)
+    -- capacity is never exceeded to keep going
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 6  DEMANDS(o, R, s)    -- what a remote operation consumes
+-----------------------------------------------------------------------------
+ route R = n0 -> n1 -> ... -> nk, start time s, p = p(o)
+ t_epr  = max over hops (epr_generation + latency(hop))
+ t_swap = entanglement_swap + latency(n1..nk)        if k > 1, else 0
+ t_gate = local gate-teleportation steps + 2 * latency(R)
+ duration = t_epr + t_swap + t_gate
+ demands:
+   each hop link          p units   during [s, s + epr_generation + latency(hop))
+   comm:n0 and comm:nk    p units   during [s, s + duration)
+   comm:intermediate      2p units  during [s, s + t_epr + entanglement_swap)
+
+
+=============================================================================
+ MULTIPLE CIRCUITS
+=============================================================================
+
+-----------------------------------------------------------------------------
+ ALGORITHM 7  SCQR_MANY(C_1 .. C_n)          -- independent (one by one)
+-----------------------------------------------------------------------------
+ Each circuit runs on its own fresh system with the same configuration and
+ seed, so results are comparable across circuits.
+
+ 1  for i = 1 .. n:
+ 2      try:
+ 3          ops, DAG, M <- PREPARE(C_i, G)
+ 4          for each policy in {static, global, scqr}:      -- identical inputs
+ 5              plan_i[policy] <- PLAN(ops, DAG, M, G, policy)
+ 6      except error: record (C_i, error) and continue with C_{i+1}
+ 7  return table of per-circuit, per-policy metrics
+
+
+-----------------------------------------------------------------------------
+ ALGORITHM 8  SCQR_TOGETHER(C_1 .. C_n, arrivals a_1 .. a_n)
+              -- all circuits share ONE distributed system
+-----------------------------------------------------------------------------
+ 1  L <- one shared reservation ledger for the whole network
+ 2  free(s) <- 0 for every physical qubit slot s     (time slot s becomes free)
+ 3  for each circuit C_j in order of arrival a_j:
+ 4      n_j <- number of qubits of C_j
+ 5      -- admission: wait until enough qubits are free
+ 6      t_adm <- max(a_j, the time at which n_j slots are free)
+ 7      S <- slots free at t_adm
+ 8      -- placement on the free slots only
+ 9      P_j <- partition C_j onto QPUs with capacity(q) = |S on q|
+10      M_j <- map C_j's logical qubits to slots in S
+11      -- routing/scheduling against the SHARED ledger
+12      plan_j <- SCQR_PLAN(ops_j, DAG_j, M_j, G) with
+                   ledger = L, every op ready no earlier than t_adm
+           (jobs planned earlier keep their committed reservations; C_j's
+            congestion detection and selective rerouting see their load)
+13      end_j <- last end time of plan_j
+14      free(s) <- end_j for every s used by C_j          -- release qubits
+15  return all plans; metrics: throughput, admission wait, turnaround
+        (end_j - a_j), plus congestion / rerouting / deferral metrics
+
+
+-----------------------------------------------------------------------------
+ BASELINES (for comparison; same inputs, same objective, same commit order)
+-----------------------------------------------------------------------------
+ Static : never runs Alg. 3; conflicts are deferred on the shortest route.
+ Global : when any resource reaches theta in a window, releases EVERY pending
+          remote operation of the window and re-places each one at its
+          minimum-J feasible route (reconsiders all, not just the affected).
+ SCQR   : Alg. 3 - reconsiders only the operations on congested resources.
+
+
+-----------------------------------------------------------------------------
+ RUNTIME VARIANT (optional, mode runtime_simulation)
+-----------------------------------------------------------------------------
+ Execute instead of plan: an operation starts when its dependencies finish
+ and every resource of its route is free NOW (admission control, U <= 1).
+ SCQR at run time: if the planned route is blocked (or a link of an
+ in-flight operation fails), evaluate the candidates on the live state with
+ J and switch to the best feasible one; static waits. Entanglement
+ generation is stochastic (attempt length epr_generation*p, success p).
+
+ Note: qubit repartitioning is not part of SCQR (kept off; future work).
+=============================================================================

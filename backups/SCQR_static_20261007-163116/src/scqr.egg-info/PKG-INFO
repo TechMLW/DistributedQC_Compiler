@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: scqr
+Version: 0.1.0
+Summary: Selective Congestion-Triggered Qubit Rerouting (SCQR): a research framework for distributed quantum circuit execution
+License: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: qiskit>=1.2
+Requires-Dist: qiskit-aer>=0.15
+Requires-Dist: networkx>=3.0
+Requires-Dist: numpy>=1.24
+Requires-Dist: pandas>=2.0
+Requires-Dist: matplotlib>=3.7
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: netsquid
+Requires-Dist: netsquid>=1.1; extra == "netsquid"
+Provides-Extra: test
+Requires-Dist: pytest>=7; extra == "test"
+
+# SCQR

@@ -1,0 +1,12 @@
+decision_id,policy,window,operation_id,operation_label,source_qpu,destination_qpu,old_route,trigger,trigger_resource,trigger_event_id,utilization_before,route_utilization_before,candidate_routes,candidate_costs,selected_route,utilization_after,route_utilization_after,cost_before,cost_after,applied,reason,explanation
+0,global,1,4,"CX(q0,q4)",2,1,2->0->1,global,,,,1.0,2->3->1|2->0->1|2->3->0->1|2->0->3->1,"[{""route"": ""2->3->1"", ""feasible"": true, ""cost"": 1.002768, ""max_utilization"": 1.0, ""bottleneck"": ""link:2-3"", ""latency_term"": 0.0, ""hops_term"": 0.0, ""error_term"": 0.005536, ""time_term"": 0.0, ""duration"": 143.39946035391822, ""wait"": 0.0, ""reason"": """"}, {""route"": ""2->0->1"", ""feasible"": true, ""cost"": 1.37806, ""max_utilization"": 1.0, ""bottleneck"": ""comm:0"", ""latency_term"": 0.778429, ""hops_term"": 0.0, ""error_term"": 0.0, ""time_term"": 0.366906, ""duration"": 196.0135683331026, ""wait"": 0.0, ""reason"": """"}, {""route"": ""2->3->0->1"", ""feasible"": true, ""cost"": 1.385143, ""max_utilization"": 1.0, ""bottleneck"": ""link:2-3"", ""latency_term"": 0.552923, ""hops_term"": 1.0, ""error_term"": 0.017005, ""time_term"": 0.276819, ""duration"": 183.09510492044635, ""wait"": 0.0, ""reason"": """"}, {""route"": ""2->0->3->1"", ""feasible"": true, ""cost"": 1.786882, ""max_utilization"": 1.0, ""bottleneck"": ""link:1-3"", ""latency_term"": 1.376974, ""hops_term"": 1.0, ""error_term"": 0.022618, ""time_term"": 0.662659, ""duration"": 238.42441685116935, ""wait"": 0.0, ""reason"": """"}]",2->3->1,,1.0,1.3780603170582586,1.00276816721405,True,"Global rerouting (triggered by congestion on comm:0, comm:1, comm:2, comm:3, link:0-2, link:0-3, link:1-3) re-placed every pending remote operation; this operation's minimum-cost feasible route changed (objective 1.378 -> 1.003).","Operation 4 (CX(q0,q4)) requested communication from QPU2 to QPU1.
+
+Initially selected route:
+  QPU2 -> QPU0 -> QPU1
+
+Alternative route:
+  QPU2 -> QPU3 -> QPU1
+
+Projected maximum utilization: 1.00 (was 1.00 on the old route)
+
+Global rerouting (triggered by congestion on comm:0, comm:1, comm:2, comm:3, link:0-2, link:0-3, link:1-3) re-placed every pending remote operation; this operation's minimum-cost feasible route changed (objective 1.378 -> 1.003)."

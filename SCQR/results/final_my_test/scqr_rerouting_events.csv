@@ -1,0 +1,33 @@
+decision_id,policy,window,operation_id,operation_label,source_qpu,destination_qpu,old_route,trigger,trigger_resource,trigger_event_id,utilization_before,route_utilization_before,candidate_routes,candidate_costs,selected_route,utilization_after,route_utilization_after,cost_before,cost_after,applied,reason,explanation
+0,scqr,2,8,"CX(q0,q5)",1,0,1->0,congestion,comm:0,0,1.0,1.0,1->0|1->3->0|1->3->2->0,"[{""route"": ""1->0"", ""feasible"": true, ""cost"": 1.0, ""max_utilization"": 1.0, ""bottleneck"": ""comm:1"", ""latency_term"": 0.0, ""hops_term"": 0.0, ""error_term"": 0.0, ""time_term"": 0.0, ""duration"": 104.62625735312169, ""wait"": 0.0, ""reason"": """"}, {""route"": ""1->3->0"", ""feasible"": true, ""cost"": 1.612645, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 1.127161, ""hops_term"": 1.0, ""error_term"": 0.022735, ""time_term"": 0.438974, ""duration"": 150.55445267454002, ""wait"": 0.0, ""reason"": """"}, {""route"": ""1->3->2->0"", ""feasible"": true, ""cost"": 2.698996, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 3.232256, ""hops_term"": 2.0, ""error_term"": 0.034217, ""time_term"": 1.347647, ""duration"": 245.62556153009615, ""wait"": 0.0, ""reason"": """"}]",1->3->0,,1.0,1.0,1.6126445056304368,False,"Kept on its route: the best feasible alternative 1->3->0 has objective 1.613, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00).","Operation 8 (CX(q0,q5)) requested communication from QPU1 to QPU0.
+
+Selected route:
+  QPU1 -> QPU0
+
+Communication qubits of QPU0 reached 1.00 utilization (projected).
+
+Kept on its route: the best feasible alternative 1->3->0 has objective 1.613, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00)."
+1,scqr,2,10,"CX(q2,q7)",0,1,0->1,congestion,comm:0,0,1.0,1.0,0->1|0->3->1|0->2->3->1,"[{""route"": ""0->1"", ""feasible"": true, ""cost"": 1.0, ""max_utilization"": 1.0, ""bottleneck"": ""comm:1"", ""latency_term"": 0.0, ""hops_term"": 0.0, ""error_term"": 0.0, ""time_term"": 0.0, ""duration"": 104.62625735312169, ""wait"": 0.0, ""reason"": """"}, {""route"": ""0->3->1"", ""feasible"": true, ""cost"": 1.610172, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 1.127161, ""hops_term"": 1.0, ""error_term"": 0.022735, ""time_term"": 0.434029, ""duration"": 150.03710587118843, ""wait"": 0.0, ""reason"": """"}, {""route"": ""0->2->3->1"", ""feasible"": true, ""cost"": 2.62071, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 3.232256, ""hops_term"": 2.0, ""error_term"": 0.034217, ""time_term"": 1.191075, ""duration"": 229.24396878029145, ""wait"": 0.0, ""reason"": """"}]",0->3->1,,1.0,1.0,1.6101721491855079,False,"Kept on its route: the best feasible alternative 0->3->1 has objective 1.610, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00).","Operation 10 (CX(q2,q7)) requested communication from QPU0 to QPU1.
+
+Selected route:
+  QPU0 -> QPU1
+
+Communication qubits of QPU0 reached 1.00 utilization (projected).
+
+Kept on its route: the best feasible alternative 0->3->1 has objective 1.610, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00)."
+2,scqr,2,8,"CX(q0,q5)",1,0,1->0,congestion,comm:1,1,1.0,1.0,1->0|1->3->0|1->3->2->0,"[{""route"": ""1->0"", ""feasible"": true, ""cost"": 1.0, ""max_utilization"": 1.0, ""bottleneck"": ""comm:1"", ""latency_term"": 0.0, ""hops_term"": 0.0, ""error_term"": 0.0, ""time_term"": 0.0, ""duration"": 104.62625735312169, ""wait"": 0.0, ""reason"": """"}, {""route"": ""1->3->0"", ""feasible"": true, ""cost"": 1.612645, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 1.127161, ""hops_term"": 1.0, ""error_term"": 0.022735, ""time_term"": 0.438974, ""duration"": 150.55445267454002, ""wait"": 0.0, ""reason"": """"}, {""route"": ""1->3->2->0"", ""feasible"": true, ""cost"": 2.698996, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 3.232256, ""hops_term"": 2.0, ""error_term"": 0.034217, ""time_term"": 1.347647, ""duration"": 245.62556153009615, ""wait"": 0.0, ""reason"": """"}]",1->3->0,,1.0,1.0,1.6126445056304368,False,"Kept on its route: the best feasible alternative 1->3->0 has objective 1.613, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00).","Operation 8 (CX(q0,q5)) requested communication from QPU1 to QPU0.
+
+Selected route:
+  QPU1 -> QPU0
+
+Communication qubits of QPU1 reached 1.00 utilization (projected).
+
+Kept on its route: the best feasible alternative 1->3->0 has objective 1.613, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00)."
+3,scqr,2,10,"CX(q2,q7)",0,1,0->1,congestion,comm:1,1,1.0,1.0,0->1|0->3->1|0->2->3->1,"[{""route"": ""0->1"", ""feasible"": true, ""cost"": 1.0, ""max_utilization"": 1.0, ""bottleneck"": ""comm:1"", ""latency_term"": 0.0, ""hops_term"": 0.0, ""error_term"": 0.0, ""time_term"": 0.0, ""duration"": 104.62625735312169, ""wait"": 0.0, ""reason"": """"}, {""route"": ""0->3->1"", ""feasible"": true, ""cost"": 1.610172, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 1.127161, ""hops_term"": 1.0, ""error_term"": 0.022735, ""time_term"": 0.434029, ""duration"": 150.03710587118843, ""wait"": 0.0, ""reason"": """"}, {""route"": ""0->2->3->1"", ""feasible"": true, ""cost"": 2.62071, ""max_utilization"": 1.0, ""bottleneck"": ""comm:3"", ""latency_term"": 3.232256, ""hops_term"": 2.0, ""error_term"": 0.034217, ""time_term"": 1.191075, ""duration"": 229.24396878029145, ""wait"": 0.0, ""reason"": """"}]",0->3->1,,1.0,1.0,1.6101721491855079,False,"Kept on its route: the best feasible alternative 0->3->1 has objective 1.610, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00).","Operation 10 (CX(q2,q7)) requested communication from QPU0 to QPU1.
+
+Selected route:
+  QPU0 -> QPU1
+
+Communication qubits of QPU1 reached 1.00 utilization (projected).
+
+Kept on its route: the best feasible alternative 0->3->1 has objective 1.610, not better than the current 1.000 by the required margin (max utilization 1.00 vs 1.00)."

@@ -1,0 +1,96 @@
+# SCQR default configuration. Every key is documented in docs/CONFIGURATION.md.
+# Time values are in abstract simulation time units (mapped 1:1 to NetSquid nanoseconds).
+
+# ---------------------------------------------------------------- simulation
+simulation:
+  seed: 12345            # master seed: every random component derives its stream from it
+  mode: full             # routing_only | routing_plus_schedule | network_simulation | qiskit_simulation | full
+                         # (netsquid = network_simulation forced onto the NetSquid backend)
+  time_unit: ns
+  dt: 1.0                # duration of a Qiskit 'dt' (Delay instructions)
+
+# ------------------------------------------------------------------ topology
+qpus:
+  count: 4
+  qubits_per_qpu: 4      # data qubits per QPU
+  communication_qubits: 2
+  local_gate_capacity: null   # null -> qubits_per_qpu concurrent local gates
+
+network:
+  topology: random       # random | line | ring | grid | star | full | file | explicit
+  topology_file: null    # used when topology: file (YAML/JSON, see configs/topology.yaml)
+  density: 0.4           # random: probability of each extra edge beyond a random spanning tree
+  link_capacity: {min: 4, max: 12}   # concurrent EPR-generation slots per link
+  latency: {min: 5, max: 30}
+  fidelity: {min: 0.97, max: 0.995} # Werner fidelity of generated EPR pairs
+  error_rate: {min: 0.0, max: 0.01} # depolarizing probability of the quantum channel
+  availability: 1.0      # fraction of capacity usable (effective capacity = floor(capacity * availability))
+
+# ----------------------------------------------------------------- algorithm
+timing:
+  single_qubit_gate: 1.0
+  two_qubit_gate: 2.0
+  measurement: 5.0
+  reset: 2.0
+  epr_generation: 50.0   # dominant cost of a remote gate on real hardware
+  entanglement_swap: 3.0
+  classical_processing: 0.0
+  link_occupancy: generation      # generation | operation
+  epr_pairs: {cx: 1, cz: 1, ecr: 1, swap: 2, move: 1}
+
+congestion:
+  threshold: 0.60        # NORMAL < threshold <= CONGESTED < saturation
+  saturation: 1.00
+  trigger: null          # SCQR trigger level (null -> threshold)
+  utilization_mode: peak # peak | average
+  monitored_resources: [link, comm]
+
+routing:
+  k_paths: 3
+  initial_metric: hops   # hops | latency | fidelity
+  candidate_metrics: [hops, latency]
+  max_extra_hops: 3
+  use_cache: true
+
+partitioning:
+  method: communication_aware   # communication_aware | sequential | round_robin | random | explicit
+  assignment: {}
+  refinement_passes: 20
+  topology_aware: true
+
+scqr:
+  enabled: true          # false -> static shortest-path routing (Baseline A)
+  selective: true        # false -> global rerouting (Baseline B)
+  repartitioning: false  # selective repartitioning (independent switch)
+  objective: {congestion: 1.0, latency: 0.25, hops: 0.10, error: 0.50, time: 0.50}
+  min_improvement: 0.01
+  max_reroutes_per_op: 1
+  max_iterations_per_window: 200
+  capacity_policy: reroute_then_defer   # reroute_then_defer | defer
+  max_defer_retries: 10000
+
+repartition:
+  persistence_windows: 2
+  max_moves_per_event: 1
+  candidate_limit: 8
+  min_gain: 0.5
+  move_cost_weight: 1.0
+  lookahead_operations: null
+
+# --------------------------------------------------------------- simulation backends
+validation:
+  qiskit_shots: 4096
+  max_qubits: 32
+  tvd_tolerance: 0.06
+  simulator_method: matrix_product_state
+
+network_simulation:
+  backend: auto          # auto (NetSquid if installed, else SeQUeNCe) | sequence | netsquid
+  formalism: density_matrix   # density_matrix | ket_vector
+  memory_coherence_time: null # optional memory decoherence of stored EPR halves
+  required: false        # true -> fail in full mode when no network simulator is installed
+
+output:
+  results_dir: results
+  save_figures: false
+  log_level: INFO

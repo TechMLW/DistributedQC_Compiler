@@ -1,0 +1,527 @@
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 2, 1: 1, 2: 0, 3: 4, 4: 4, 5: 2, 6: 1, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU4; candidate route selected: 2->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU4, q7->QPU0; candidate route selected: 4->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.50 (CAPACITY_VIOLATION) window 1, pending ops [4, 5, 6, 7]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.5, "window": 1, "affected": [4, 5, 6, 7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 5]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 2.0, "window": 1, "affected": [4, 5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 7]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 2.0, "window": 1, "affected": [4, 7]}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 5 deferred: link:0-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=1", "event": "deferred", "data": {"operation_id": 5, "blocking": "link:0-2 would reach utilization 2.00 (demand 2/1)", "ready": 1.0}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 7 deferred: link:0-4 would reach utilization 2.00 (demand 2/1); no feasible placement at t=1", "event": "deferred", "data": {"operation_id": 7, "blocking": "link:0-4 would reach utilization 2.00 (demand 2/1)", "ready": 1.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 5 scheduled at t=70.6519 (waited 69.6519, 4 retries) on route 1->0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 7 scheduled at t=58.5185 (waited 57.5185, 2 retries) on route 4->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU4; candidate route selected: 2->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU4, q7->QPU0; candidate route selected: 4->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.50 (CAPACITY_VIOLATION) window 1, pending ops [4, 5, 6, 7]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.5, "window": 1, "affected": [4, 5, 6, 7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 5]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 2.0, "window": 1, "affected": [4, 5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 7]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 2.0, "window": 1, "affected": [4, 7]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 4 remote operations"}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 5 deferred: link:0-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=1", "event": "deferred", "data": {"operation_id": 5, "blocking": "link:0-2 would reach utilization 2.00 (demand 2/1)", "ready": 1.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 rerouted for capacity: 4->0 -> 4->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 5 scheduled at t=70.6519 (waited 69.6519, 7 retries) on route 1->0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU4; candidate route selected: 2->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU4, q7->QPU0; candidate route selected: 4->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.50 (CAPACITY_VIOLATION) window 1, pending ops [4, 5, 6, 7]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.5, "window": 1, "affected": [4, 5, 6, 7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 5]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 2.0, "window": 1, "affected": [4, 5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 2.00 (CAPACITY_VIOLATION) window 1, pending ops [4, 7]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 2.0, "window": 1, "affected": [4, 7]}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 5 deferred: link:0-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=1", "event": "deferred", "data": {"operation_id": 5, "blocking": "link:0-2 would reach utilization 2.00 (demand 2/1)", "ready": 1.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 rerouted for capacity: 4->0 -> 4->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 5 scheduled at t=70.6519 (waited 69.6519, 7 retries) on route 1->0->2"}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 2, 1: 1, 2: 3, 3: 0, 4: 2, 5: 1, 6: 3, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 10 deferred: link:0-3 would reach utilization 2.00 (demand 2/1); no feasible placement at t=3", "event": "deferred", "data": {"operation_id": 10, "blocking": "link:0-3 would reach utilization 2.00 (demand 2/1)", "ready": 3.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 10 scheduled at t=64.4592 (waited 61.4592, 2 retries) on route 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 9 rerouted 1->0->3 -> 1->4->3; link:0-3 utilization 2.00 -> 1.00", "event": "rerouted", "data": {"operation_id": 9, "old_route": "1->0->3", "new_route": "1->4->3", "resource": "link:0-3", "before": 2.0, "after": 1.0}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 2, 1: 1, 2: 3, 3: 0, 4: 0, 5: 2, 6: 1, 7: 3}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU0, q7->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU0, q7->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU0, q7->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 3, 2: 2, 3: 0, 4: 1, 5: 3, 6: 2, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 0, 1: 3, 2: 1, 3: 2, 4: 0, 5: 3, 6: 1, 7: 2}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU1, q7->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU1, q7->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "comm:4", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU1, q7->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 11 rerouted 2->0 -> 2->4->0; link:0-2 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 11, "old_route": "2->0", "new_route": "2->4->0", "resource": "link:0-2", "before": 1.0, "after": 0.0}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 2, 1: 0, 2: 3, 3: 1, 4: 2, 5: 0, 6: 4, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU4; candidate route selected: 3->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU2; candidate route selected: 1->3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:3 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:3", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU4; candidate route selected: 3->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU2; candidate route selected: 1->3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:3 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:3", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU4; candidate route selected: 3->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU2; candidate route selected: 1->3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:3 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:3", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 3, 1: 0, 2: 2, 3: 1, 4: 3, 5: 2, 6: 0, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 2 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 3 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [5, 6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [5, 6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 3, 2: 2, 3: 0, 4: 1, 5: 3, 6: 2, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10, 11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10, 11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 1.0, "window": 2, "affected": [9, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10, 11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 3, 1: 0, 2: 1, 3: 2, 4: 3, 5: 0, 6: 4, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU1, q6->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU3; candidate route selected: 2->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU1, q6->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU3; candidate route selected: 2->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 3 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU1, q6->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU3; candidate route selected: 2->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 3, 1: 1, 2: 2, 3: 0, 4: 3, 5: 1, 6: 2, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 9, 10]", "event": "congestion_detected", "data": {"resource": "comm:1", "utilization": 1.0, "window": 2, "affected": [8, 9, 10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 10 deferred: link:1-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=3", "event": "deferred", "data": {"operation_id": 10, "blocking": "link:1-2 would reach utilization 2.00 (demand 2/1)", "ready": 3.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 10 scheduled at t=64.4606 (waited 61.4606, 2 retries) on route 2->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 9, 10]", "event": "congestion_detected", "data": {"resource": "comm:1", "utilization": 1.0, "window": 2, "affected": [8, 9, 10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 10 deferred: link:1-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=3", "event": "deferred", "data": {"operation_id": 10, "blocking": "link:1-2 would reach utilization 2.00 (demand 2/1)", "ready": 3.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 10 scheduled at t=64.4606 (waited 61.4606, 2 retries) on route 2->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU3, q5->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU2, q7->QPU0; candidate route selected: 2->1->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 9, 10]", "event": "congestion_detected", "data": {"resource": "comm:1", "utilization": 1.0, "window": 2, "affected": [8, 9, 10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 2.00 (CAPACITY_VIOLATION) window 2, pending ops [9, 10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 2.0, "window": 2, "affected": [9, 10]}}
+{"level": "WARNING", "logger": "scqr.scheduling.planner", "message": "Operation 10 deferred: link:1-2 would reach utilization 2.00 (demand 2/1); no feasible placement at t=3", "event": "deferred", "data": {"operation_id": 10, "blocking": "link:1-2 would reach utilization 2.00 (demand 2/1)", "ready": 3.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Deferred operation 10 scheduled at t=64.4606 (waited 61.4606, 2 retries) on route 2->1->0"}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 0, 1: 1, 2: 4, 3: 3, 4: 0, 5: 2, 6: 1, 7: 3}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU1; candidate route selected: 4->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU1; candidate route selected: 4->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 2 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU1, q5->QPU2; candidate route selected: 1->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU1; candidate route selected: 4->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 4, 2: 3, 3: 0, 4: 1, 5: 4, 6: 3, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU4, q6->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [8, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:3-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:3-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU4, q6->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [8, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:3-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:3-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU4, q6->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 10, 11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 1.0, "window": 2, "affected": [8, 10, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:3-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:3-4", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 0, 1: 2, 2: 4, 3: 1, 4: 3, 5: 0, 6: 2, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU1; candidate route selected: 4->2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 0.75 (CONGESTED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 0.75, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU1; candidate route selected: 4->2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 0.75 (CONGESTED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 0.75, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 2 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU3; candidate route selected: 0->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU4, q6->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU4, q7->QPU1; candidate route selected: 4->2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU3; candidate route selected: 1->0->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:0 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:0", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:2 projected utilization = 0.75 (CONGESTED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "comm:2", "utilization": 0.75, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 4, 1: 2, 2: 0, 3: 1, 4: 4, 5: 2, 6: 0, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU4, q5->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU0, q7->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU4; candidate route selected: 1->4"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU4, q5->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU0, q7->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU4; candidate route selected: 1->4"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU4, q5->QPU2; candidate route selected: 4->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU0, q7->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU4; candidate route selected: 1->4"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [9]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [9]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 2, 2: 3, 3: 0, 4: 1, 5: 4, 6: 2, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 2 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:1 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:1", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 3 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:4 projected utilization = 0.75 (CONGESTED) window 2, pending ops [8, 10]", "event": "congestion_detected", "data": {"resource": "comm:4", "utilization": 0.75, "window": 2, "affected": [8, 10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 6 rerouted 3->2 -> 3->1->2; link:2-3 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 6, "old_route": "3->2", "new_route": "3->1->2", "resource": "link:2-3", "before": 1.0, "after": 0.0}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:1 projected utilization = 0.75 (CONGESTED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "comm:1", "utilization": 0.75, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 10 rerouted 3->0 -> 3->4->0; link:0-3 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 10, "old_route": "3->0", "new_route": "3->4->0", "resource": "link:0-3", "before": 1.0, "after": 0.0}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:4 projected utilization = 0.75 (CONGESTED) window 2, pending ops [8, 10]", "event": "congestion_detected", "data": {"resource": "comm:4", "utilization": 0.75, "window": 2, "affected": [8, 10]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 2, 1: 1, 2: 3, 3: 0, 4: 2, 5: 1, 6: 3, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU2, q5->QPU1; candidate route selected: 2->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU1, q6->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU0, q4->QPU2; candidate route selected: 0->2"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 2, 2: 0, 3: 3, 4: 1, 5: 4, 6: 2, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 3 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU4; candidate route selected: 2->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU3, q7->QPU0; candidate route selected: 3->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [5]", "event": "congestion_detected", "data": {"resource": "link:2-4", "utilization": 1.0, "window": 1, "affected": [5]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 5 rerouted 2->4 -> 2->1->4; link:2-4 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 5, "old_route": "2->4", "new_route": "2->1->4", "resource": "link:2-4", "before": 1.0, "after": 0.0}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU4; candidate route selected: 1->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU3, q4->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 0, 1: 2, 2: 3, 3: 1, 4: 1, 5: 0, 6: 2, 7: 3}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU1, q7->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU1, q7->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 4 CX(q0,q4): mapped q0->QPU0, q4->QPU1; candidate route selected: 0->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU2, q5->QPU0; candidate route selected: 2->0"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU3, q6->QPU2; candidate route selected: 3->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU1, q7->QPU3; candidate route selected: 1->3"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-1 projected utilization = 1.00 (SATURATED) window 1, pending ops [4]", "event": "congestion_detected", "data": {"resource": "link:0-1", "utilization": 1.0, "window": 1, "affected": [4]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:2-3 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:2-3", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 1, 1: 4, 2: 0, 3: 2, 4: 1, 5: 3, 6: 4, 7: 0}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU4, q5->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU1; candidate route selected: 2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU4, q5->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 1: reconsidering 3 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU1; candidate route selected: 2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 2 remote operations"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:3 projected utilization = 0.75 (CONGESTED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "comm:3", "utilization": 0.75, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 5 CX(q1,q5): mapped q1->QPU4, q5->QPU3; candidate route selected: 4->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 6 CX(q2,q6): mapped q2->QPU0, q6->QPU4; candidate route selected: 0->4"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 7 CX(q3,q7): mapped q3->QPU2, q7->QPU0; candidate route selected: 2->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 1, pending ops [7]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 1, "affected": [7]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:0-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 6 rerouted 0->4 -> 0->1->4; link:0-4 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 6, "old_route": "0->4", "new_route": "0->1->4", "resource": "link:0-4", "before": 1.0, "after": 0.0}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-4 projected utilization = 1.00 (SATURATED) window 1, pending ops [6]", "event": "congestion_detected", "data": {"resource": "link:1-4", "utilization": 1.0, "window": 1, "affected": [6]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU1, q5->QPU3; candidate route selected: 1->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU2, q4->QPU1; candidate route selected: 2->1"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [11]", "event": "congestion_detected", "data": {"resource": "link:1-2", "utilization": 1.0, "window": 2, "affected": [11]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Operation 11 rerouted 2->1 -> 2->3->1; link:1-2 utilization 1.00 -> 0.00", "event": "rerouted", "data": {"operation_id": 11, "old_route": "2->1", "new_route": "2->3->1", "resource": "link:1-2", "before": 1.0, "after": 0.0}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "comm:3 projected utilization = 0.75 (CONGESTED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "comm:3", "utilization": 0.75, "window": 2, "affected": [8, 11]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [8, 11]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [8, 11]}}
+{"level": "INFO", "logger": "scqr.engine", "message": "Prepared workload: 20 operations on 8 qubits; 5 QPUs; partition {0: 0, 1: 2, 2: 3, 3: 1, 4: 0, 5: 2, 6: 3, 7: 1}"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU3; candidate route selected: 2->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU0; candidate route selected: 1->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU3; candidate route selected: 2->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU0; candidate route selected: 1->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}
+{"level": "INFO", "logger": "scqr.algorithm.rerouting", "message": "Global reroute triggered in window 2: reconsidering 4 remote operations"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 8 CX(q0,q5): mapped q0->QPU0, q5->QPU2; candidate route selected: 0->2"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 9 CX(q1,q6): mapped q1->QPU2, q6->QPU3; candidate route selected: 2->3"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 10 CX(q2,q7): mapped q2->QPU3, q7->QPU1; candidate route selected: 3->1"}
+{"level": "INFO", "logger": "scqr.scheduling.planner", "message": "Operation 11 CX(q3,q4): mapped q3->QPU1, q4->QPU0; candidate route selected: 1->0"}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:0-2 projected utilization = 1.00 (SATURATED) window 2, pending ops [8]", "event": "congestion_detected", "data": {"resource": "link:0-2", "utilization": 1.0, "window": 2, "affected": [8]}}
+{"level": "WARNING", "logger": "scqr.algorithm.rerouting", "message": "link:1-3 projected utilization = 1.00 (SATURATED) window 2, pending ops [10]", "event": "congestion_detected", "data": {"resource": "link:1-3", "utilization": 1.0, "window": 2, "affected": [10]}}

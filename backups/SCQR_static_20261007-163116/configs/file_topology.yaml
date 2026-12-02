@@ -1,0 +1,4 @@
+# Uses configs/topology.yaml as the network (all other values: defaults).
+network:
+  topology: file
+  topology_file: topology.yaml

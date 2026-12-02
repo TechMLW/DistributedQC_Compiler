@@ -1,0 +1,21 @@
+# Research benchmark: 50 communication pairs, 50 independent runs, three methods on identical inputs.
+experiment:
+  name: pairs50_runs50
+  base_config: ../configs/default.yaml
+  master_seed: 2024
+  runs: 50
+  methods: [static, global, scqr]
+  mode: routing_plus_schedule      # compiler/routing cost only; use netsquid/full to add simulation
+  results_dir: ../results
+  save_traces: false               # set true to keep per-run schedules/events (large)
+  save_figures: true
+  config_overrides:
+    output.log_level: ERROR        # console only; the full decision log goes to experiment_log.jsonl
+    qpus.count: 6
+    qpus.qubits_per_qpu: 4
+    qpus.communication_qubits: 8
+    network.density: 0.6
+    network.link_capacity: {min: 1, max: 3}
+  workload:
+    name: communication_pairs
+    params: {num_qubits: 20, num_pairs: 50, single_qubit_density: 0.3}

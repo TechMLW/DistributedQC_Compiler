@@ -1,0 +1,3 @@
+operation_id,label,window,ready,start,retries,blocking,route,defer_duration
+5,"CX(q1,q5)",1,1.0,83.46243699332697,5,comm:0 would reach utilization 1.50 (demand 3/2),0->2,82.46243699332697
+6,"CX(q2,q6)",1,1.0,83.46243699332697,5,comm:0 would reach utilization 1.50 (demand 3/2),3->0,82.46243699332697

@@ -1,0 +1,21 @@
+operation_id,gate_type,label,logical_qubits,parameters,clbits,source_index,decomposed_from,condition,condition_clbits,dependencies,predecessors,successors,layer,earliest_start,duration,status
+0,h,H(q0),[0],[],[],0,,,[],[],[],[4],0,0.0,1.0,scheduled
+1,h,H(q1),[1],[],[],1,,,[],[],[],[5],0,0.0,1.0,scheduled
+2,h,H(q2),[2],[],[],2,,,[],[],[],[6],0,0.0,1.0,scheduled
+3,h,H(q3),[3],[],[],3,,,[],[],[],[7],0,0.0,1.0,scheduled
+4,cx,"CX(q0,q4)","[0, 4]",[],[],4,,,[],"[{'predecessor': 0, 'reason': 'qubit q0'}]",[0],"[8, 11]",1,1.0,2.0,scheduled
+5,cx,"CX(q1,q5)","[1, 5]",[],[],5,,,[],"[{'predecessor': 1, 'reason': 'qubit q1'}]",[1],"[8, 9]",1,1.0,2.0,scheduled
+6,cx,"CX(q2,q6)","[2, 6]",[],[],6,,,[],"[{'predecessor': 2, 'reason': 'qubit q2'}]",[2],"[9, 10]",1,1.0,2.0,deferred
+7,cx,"CX(q3,q7)","[3, 7]",[],[],7,,,[],"[{'predecessor': 3, 'reason': 'qubit q3'}]",[3],"[10, 11]",1,1.0,2.0,deferred
+8,cx,"CX(q0,q5)","[0, 5]",[],[],8,,,[],"[{'predecessor': 4, 'reason': 'qubit q0'}, {'predecessor': 5, 'reason': 'qubit q5'}]","[4, 5]","[12, 17]",2,3.0,2.0,scheduled
+9,cx,"CX(q1,q6)","[1, 6]",[],[],9,,,[],"[{'predecessor': 5, 'reason': 'qubit q1'}, {'predecessor': 6, 'reason': 'qubit q6'}]","[5, 6]","[13, 18]",2,3.0,2.0,scheduled
+10,cx,"CX(q2,q7)","[2, 7]",[],[],10,,,[],"[{'predecessor': 6, 'reason': 'qubit q2'}, {'predecessor': 7, 'reason': 'qubit q7'}]","[6, 7]","[14, 19]",2,3.0,2.0,scheduled
+11,cx,"CX(q3,q4)","[3, 4]",[],[],11,,,[],"[{'predecessor': 4, 'reason': 'qubit q4'}, {'predecessor': 7, 'reason': 'qubit q3'}]","[4, 7]","[15, 16]",2,3.0,2.0,scheduled
+12,measure,Measure(q0),[0],[],[0],12,,,[],"[{'predecessor': 8, 'reason': 'qubit q0'}]",[8],[],3,5.0,5.0,scheduled
+13,measure,Measure(q1),[1],[],[1],13,,,[],"[{'predecessor': 9, 'reason': 'qubit q1'}]",[9],[],3,5.0,5.0,scheduled
+14,measure,Measure(q2),[2],[],[2],14,,,[],"[{'predecessor': 10, 'reason': 'qubit q2'}]",[10],[],3,5.0,5.0,scheduled
+15,measure,Measure(q3),[3],[],[3],15,,,[],"[{'predecessor': 11, 'reason': 'qubit q3'}]",[11],[],3,5.0,5.0,scheduled
+16,measure,Measure(q4),[4],[],[4],16,,,[],"[{'predecessor': 11, 'reason': 'qubit q4'}]",[11],[],3,5.0,5.0,scheduled
+17,measure,Measure(q5),[5],[],[5],17,,,[],"[{'predecessor': 8, 'reason': 'qubit q5'}]",[8],[],3,5.0,5.0,scheduled
+18,measure,Measure(q6),[6],[],[6],18,,,[],"[{'predecessor': 9, 'reason': 'qubit q6'}]",[9],[],3,5.0,5.0,scheduled
+19,measure,Measure(q7),[7],[],[7],19,,,[],"[{'predecessor': 10, 'reason': 'qubit q7'}]",[10],[],3,5.0,5.0,scheduled

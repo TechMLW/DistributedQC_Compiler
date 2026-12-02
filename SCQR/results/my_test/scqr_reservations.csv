@@ -1,0 +1,31 @@
+operation_id,resource_id,start_time,end_time,duration,demand,role,reservation_id,status,route
+0,gate:2,0.0,1.0,1.0,1,local gate on QPU2,0,committed,
+1,gate:0,0.0,1.0,1.0,1,local gate on QPU0,1,committed,
+2,gate:3,0.0,1.0,1.0,1,local gate on QPU3,2,committed,
+3,gate:1,0.0,1.0,1.0,1,local gate on QPU1,3,committed,
+4,link:0-2,1.0,80.46243699332697,79.46243699332697,1,EPR generation on link 0-2,4,committed,2->0->1
+4,link:0-1,1.0,63.542085784373896,62.542085784373896,1,EPR generation on link 0-1,5,committed,2->0->1
+4,comm:2,1.0,197.0135683331026,196.0135683331026,1,endpoint comm qubit(s) on QPU2,6,committed,2->0->1
+4,comm:1,1.0,197.0135683331026,196.0135683331026,1,endpoint comm qubit(s) on QPU1,7,committed,2->0->1
+4,comm:0,1.0,83.46243699332697,82.46243699332697,2,entanglement swapping on QPU0,8,committed,2->0->1
+7,link:1-3,1.0,64.08084424352226,63.080844243522264,1,EPR generation on link 1-3,15,committed,1->3
+7,comm:1,1.0,107.24253273056681,106.24253273056681,1,endpoint comm qubit(s) on QPU1,16,committed,1->3
+7,comm:3,1.0,107.24253273056681,106.24253273056681,1,endpoint comm qubit(s) on QPU3,17,committed,1->3
+5,link:0-2,83.46243699332697,162.92487398665395,79.46243699332697,1,EPR generation on link 0-2,18,committed,0->2
+5,comm:0,83.46243699332697,238.84974797330787,155.3873109799809,1,endpoint comm qubit(s) on QPU0,19,committed,0->2
+5,comm:2,83.46243699332697,238.84974797330787,155.3873109799809,1,endpoint comm qubit(s) on QPU2,20,committed,0->2
+6,link:0-3,83.46243699332697,147.06062804020084,63.598191046873865,1,EPR generation on link 0-3,21,committed,3->0
+6,comm:3,83.46243699332697,191.2570101339486,107.79457314062162,1,endpoint comm qubit(s) on QPU3,22,committed,3->0
+6,comm:0,83.46243699332697,191.2570101339486,107.79457314062162,1,endpoint comm qubit(s) on QPU0,23,committed,3->0
+10,gate:3,191.2570101339486,193.2570101339486,2.0,1,local gate on QPU3,26,committed,
+14,gate:3,193.2570101339486,198.2570101339486,5.0,1,local gate on QPU3,30,committed,
+19,gate:3,193.2570101339486,198.2570101339486,5.0,1,local gate on QPU3,35,committed,
+11,gate:1,197.0135683331026,199.0135683331026,2.0,1,local gate on QPU1,27,committed,
+15,gate:1,199.0135683331026,204.0135683331026,5.0,1,local gate on QPU1,31,committed,
+16,gate:1,199.0135683331026,204.0135683331026,5.0,1,local gate on QPU1,32,committed,
+8,gate:2,238.84974797330787,240.84974797330787,2.0,1,local gate on QPU2,24,committed,
+9,gate:0,238.84974797330787,240.84974797330787,2.0,1,local gate on QPU0,25,committed,
+12,gate:2,240.84974797330787,245.84974797330787,5.0,1,local gate on QPU2,28,committed,
+13,gate:0,240.84974797330787,245.84974797330787,5.0,1,local gate on QPU0,29,committed,
+17,gate:2,240.84974797330787,245.84974797330787,5.0,1,local gate on QPU2,33,committed,
+18,gate:0,240.84974797330787,245.84974797330787,5.0,1,local gate on QPU0,34,committed,

@@ -1,0 +1,20 @@
+# Parameter sweep example: QPU count x link capacity x number of communication pairs.
+experiment:
+  name: sweep_qpus_capacity
+  base_config: ../configs/default.yaml
+  master_seed: 7
+  runs: 10
+  methods: [static, global, scqr]
+  mode: routing_plus_schedule
+  results_dir: ../results
+  save_traces: false
+  config_overrides:
+    output.log_level: ERROR        # console only; the full decision log goes to experiment_log.jsonl
+    qpus.communication_qubits: 4
+  workload:
+    name: communication_pairs
+    params: {num_qubits: 16, num_pairs: 50}
+  sweep:
+    qpus.count: [4, 6]
+    network.link_capacity: [1, 2, 4]
+    workload.num_pairs: [25, 50]

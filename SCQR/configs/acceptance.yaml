@@ -1,0 +1,15 @@
+# First acceptance test (spec section 44): 8-qubit circuit, 4 QPUs, communication-aware partitioning.
+# The ring links have capacity 3; the diagonals (0-2, 1-3) are constrained to capacity 1.
+simulation: {seed: 44, mode: full}
+qpus: {count: 4, qubits_per_qpu: 2, communication_qubits: 4}
+network:
+  topology: explicit
+  links:
+    - {source: 0, target: 1, capacity: 3, latency: 5, fidelity: 0.99}
+    - {source: 1, target: 2, capacity: 3, latency: 5, fidelity: 0.99}
+    - {source: 2, target: 3, capacity: 3, latency: 5, fidelity: 0.99}
+    - {source: 3, target: 0, capacity: 3, latency: 5, fidelity: 0.99}
+    - {source: 0, target: 2, capacity: 1, latency: 5, fidelity: 0.99}
+    - {source: 1, target: 3, capacity: 1, latency: 5, fidelity: 0.99}
+partitioning: {method: communication_aware}
+scqr: {enabled: true, selective: true}

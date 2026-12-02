@@ -1,0 +1,3887 @@
+{
+  "mode": "full",
+  "policy": "static",
+  "seed": 12345,
+  "config": {
+    "simulation": {
+      "seed": 12345,
+      "mode": "full",
+      "time_unit": "ns",
+      "dt": 1.0
+    },
+    "qpus": {
+      "count": 4,
+      "qubits_per_qpu": 4,
+      "communication_qubits": 2,
+      "local_gate_capacity": null,
+      "auto_scale": true
+    },
+    "network": {
+      "topology": "random",
+      "topology_file": null,
+      "density": 0.4,
+      "grid_columns": null,
+      "link_capacity": {
+        "min": 4.0,
+        "max": 12.0
+      },
+      "latency": {
+        "min": 5.0,
+        "max": 30.0
+      },
+      "fidelity": {
+        "min": 0.97,
+        "max": 0.995
+      },
+      "error_rate": {
+        "min": 0.0,
+        "max": 0.01
+      },
+      "availability": 1.0,
+      "qpus": [],
+      "links": []
+    },
+    "timing": {
+      "single_qubit_gate": 1.0,
+      "two_qubit_gate": 2.0,
+      "measurement": 5.0,
+      "reset": 2.0,
+      "epr_generation": 50.0,
+      "entanglement_swap": 3.0,
+      "classical_processing": 0.0,
+      "link_occupancy": "generation",
+      "epr_pairs": {
+        "cx": 1,
+        "cz": 1,
+        "ecr": 1,
+        "swap": 2,
+        "move": 1
+      }
+    },
+    "congestion": {
+      "threshold": 0.6,
+      "saturation": 1.0,
+      "trigger": null,
+      "utilization_mode": "peak",
+      "monitored_resources": [
+        "link",
+        "comm"
+      ]
+    },
+    "routing": {
+      "k_paths": 3,
+      "initial_metric": "hops",
+      "candidate_metrics": [
+        "hops",
+        "latency"
+      ],
+      "max_extra_hops": 3,
+      "use_cache": true
+    },
+    "partitioning": {
+      "method": "communication_aware",
+      "assignment": {},
+      "refinement_passes": 20,
+      "topology_aware": true
+    },
+    "scqr": {
+      "enabled": false,
+      "selective": true,
+      "repartitioning": false,
+      "objective": {
+        "congestion": 1.0,
+        "latency": 0.25,
+        "hops": 0.1,
+        "error": 0.5,
+        "time": 0.5
+      },
+      "min_improvement": 0.01,
+      "max_reroutes_per_op": 1,
+      "max_iterations_per_window": 200,
+      "capacity_policy": "reroute_then_defer",
+      "max_defer_retries": 10000
+    },
+    "repartition": {
+      "persistence_windows": 2,
+      "max_moves_per_event": 1,
+      "candidate_limit": 8,
+      "min_gain": 0.5,
+      "move_cost_weight": 1.0,
+      "lookahead_operations": null
+    },
+    "validation": {
+      "qiskit_shots": 4096,
+      "max_qubits": 32,
+      "tvd_tolerance": 0.06,
+      "simulator_method": "matrix_product_state",
+      "strategy": "auto",
+      "simulate_max_qubits": 16,
+      "timeout_s": 20
+    },
+    "network_simulation": {
+      "backend": "auto",
+      "formalism": "density_matrix",
+      "memory_coherence_time": null,
+      "required": false
+    },
+    "dynamics": {
+      "events": [],
+      "random_failures": {
+        "rate": 0.0,
+        "mean_downtime": 200.0,
+        "horizon": 100000.0
+      }
+    },
+    "runtime": {
+      "epr_success_probability": 1.0,
+      "policy": null,
+      "reroute_in_flight": true,
+      "reroute_trigger": "blocked",
+      "max_attempts": 1000000
+    },
+    "output": {
+      "results_dir": "results",
+      "save_figures": false,
+      "log_level": "INFO"
+    }
+  },
+  "operations": [
+    {
+      "operation_id": 0,
+      "gate_type": "h",
+      "label": "H(q0)",
+      "logical_qubits": [
+        0
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 0,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [],
+      "predecessors": [],
+      "successors": [
+        4
+      ],
+      "layer": 0,
+      "earliest_start": 0.0,
+      "duration": 1.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 1,
+      "gate_type": "h",
+      "label": "H(q1)",
+      "logical_qubits": [
+        1
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 1,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [],
+      "predecessors": [],
+      "successors": [
+        5
+      ],
+      "layer": 0,
+      "earliest_start": 0.0,
+      "duration": 1.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 2,
+      "gate_type": "h",
+      "label": "H(q2)",
+      "logical_qubits": [
+        2
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 2,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [],
+      "predecessors": [],
+      "successors": [
+        6
+      ],
+      "layer": 0,
+      "earliest_start": 0.0,
+      "duration": 1.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 3,
+      "gate_type": "h",
+      "label": "H(q3)",
+      "logical_qubits": [
+        3
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 3,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [],
+      "predecessors": [],
+      "successors": [
+        7
+      ],
+      "layer": 0,
+      "earliest_start": 0.0,
+      "duration": 1.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 4,
+      "gate_type": "cx",
+      "label": "CX(q0,q4)",
+      "logical_qubits": [
+        0,
+        4
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 4,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 0,
+          "reason": "qubit q0"
+        }
+      ],
+      "predecessors": [
+        0
+      ],
+      "successors": [
+        8,
+        11
+      ],
+      "layer": 1,
+      "earliest_start": 1.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 5,
+      "gate_type": "cx",
+      "label": "CX(q1,q5)",
+      "logical_qubits": [
+        1,
+        5
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 5,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 1,
+          "reason": "qubit q1"
+        }
+      ],
+      "predecessors": [
+        1
+      ],
+      "successors": [
+        8,
+        9
+      ],
+      "layer": 1,
+      "earliest_start": 1.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 6,
+      "gate_type": "cx",
+      "label": "CX(q2,q6)",
+      "logical_qubits": [
+        2,
+        6
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 6,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 2,
+          "reason": "qubit q2"
+        }
+      ],
+      "predecessors": [
+        2
+      ],
+      "successors": [
+        9,
+        10
+      ],
+      "layer": 1,
+      "earliest_start": 1.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 7,
+      "gate_type": "cx",
+      "label": "CX(q3,q7)",
+      "logical_qubits": [
+        3,
+        7
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 7,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 3,
+          "reason": "qubit q3"
+        }
+      ],
+      "predecessors": [
+        3
+      ],
+      "successors": [
+        10,
+        11
+      ],
+      "layer": 1,
+      "earliest_start": 1.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 8,
+      "gate_type": "cx",
+      "label": "CX(q0,q5)",
+      "logical_qubits": [
+        0,
+        5
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 8,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 4,
+          "reason": "qubit q0"
+        },
+        {
+          "predecessor": 5,
+          "reason": "qubit q5"
+        }
+      ],
+      "predecessors": [
+        4,
+        5
+      ],
+      "successors": [
+        12,
+        17
+      ],
+      "layer": 2,
+      "earliest_start": 3.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 9,
+      "gate_type": "cx",
+      "label": "CX(q1,q6)",
+      "logical_qubits": [
+        1,
+        6
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 9,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 5,
+          "reason": "qubit q1"
+        },
+        {
+          "predecessor": 6,
+          "reason": "qubit q6"
+        }
+      ],
+      "predecessors": [
+        5,
+        6
+      ],
+      "successors": [
+        13,
+        18
+      ],
+      "layer": 2,
+      "earliest_start": 3.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 10,
+      "gate_type": "cx",
+      "label": "CX(q2,q7)",
+      "logical_qubits": [
+        2,
+        7
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 10,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 6,
+          "reason": "qubit q2"
+        },
+        {
+          "predecessor": 7,
+          "reason": "qubit q7"
+        }
+      ],
+      "predecessors": [
+        6,
+        7
+      ],
+      "successors": [
+        14,
+        19
+      ],
+      "layer": 2,
+      "earliest_start": 3.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 11,
+      "gate_type": "cx",
+      "label": "CX(q3,q4)",
+      "logical_qubits": [
+        3,
+        4
+      ],
+      "parameters": [],
+      "clbits": [],
+      "source_index": 11,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 4,
+          "reason": "qubit q4"
+        },
+        {
+          "predecessor": 7,
+          "reason": "qubit q3"
+        }
+      ],
+      "predecessors": [
+        4,
+        7
+      ],
+      "successors": [
+        15,
+        16
+      ],
+      "layer": 2,
+      "earliest_start": 3.0,
+      "duration": 2.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 12,
+      "gate_type": "measure",
+      "label": "Measure(q0)",
+      "logical_qubits": [
+        0
+      ],
+      "parameters": [],
+      "clbits": [
+        0
+      ],
+      "source_index": 12,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 8,
+          "reason": "qubit q0"
+        }
+      ],
+      "predecessors": [
+        8
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 13,
+      "gate_type": "measure",
+      "label": "Measure(q1)",
+      "logical_qubits": [
+        1
+      ],
+      "parameters": [],
+      "clbits": [
+        1
+      ],
+      "source_index": 13,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 9,
+          "reason": "qubit q1"
+        }
+      ],
+      "predecessors": [
+        9
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 14,
+      "gate_type": "measure",
+      "label": "Measure(q2)",
+      "logical_qubits": [
+        2
+      ],
+      "parameters": [],
+      "clbits": [
+        2
+      ],
+      "source_index": 14,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 10,
+          "reason": "qubit q2"
+        }
+      ],
+      "predecessors": [
+        10
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 15,
+      "gate_type": "measure",
+      "label": "Measure(q3)",
+      "logical_qubits": [
+        3
+      ],
+      "parameters": [],
+      "clbits": [
+        3
+      ],
+      "source_index": 15,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 11,
+          "reason": "qubit q3"
+        }
+      ],
+      "predecessors": [
+        11
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 16,
+      "gate_type": "measure",
+      "label": "Measure(q4)",
+      "logical_qubits": [
+        4
+      ],
+      "parameters": [],
+      "clbits": [
+        4
+      ],
+      "source_index": 16,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 11,
+          "reason": "qubit q4"
+        }
+      ],
+      "predecessors": [
+        11
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 17,
+      "gate_type": "measure",
+      "label": "Measure(q5)",
+      "logical_qubits": [
+        5
+      ],
+      "parameters": [],
+      "clbits": [
+        5
+      ],
+      "source_index": 17,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 8,
+          "reason": "qubit q5"
+        }
+      ],
+      "predecessors": [
+        8
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 18,
+      "gate_type": "measure",
+      "label": "Measure(q6)",
+      "logical_qubits": [
+        6
+      ],
+      "parameters": [],
+      "clbits": [
+        6
+      ],
+      "source_index": 18,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 9,
+          "reason": "qubit q6"
+        }
+      ],
+      "predecessors": [
+        9
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    },
+    {
+      "operation_id": 19,
+      "gate_type": "measure",
+      "label": "Measure(q7)",
+      "logical_qubits": [
+        7
+      ],
+      "parameters": [],
+      "clbits": [
+        7
+      ],
+      "source_index": 19,
+      "decomposed_from": null,
+      "condition": null,
+      "condition_clbits": [],
+      "dependencies": [
+        {
+          "predecessor": 10,
+          "reason": "qubit q7"
+        }
+      ],
+      "predecessors": [
+        10
+      ],
+      "successors": [],
+      "layer": 3,
+      "earliest_start": 5.0,
+      "duration": 5.0,
+      "status": "scheduled"
+    }
+  ],
+  "operation_dag": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "edges": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "depth": 4
+  },
+  "logical_communication_graph": {
+    "nodes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 4,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          4
+        ]
+      },
+      {
+        "a": 0,
+        "b": 5,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          8
+        ]
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          5
+        ]
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          9
+        ]
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          6
+        ]
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          10
+        ]
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          11
+        ]
+      },
+      {
+        "a": 3,
+        "b": 7,
+        "weight": 1.0,
+        "count": 1,
+        "operations": [
+          7
+        ]
+      }
+    ]
+  },
+  "topology": {
+    "qpus": [
+      {
+        "id": 0,
+        "qubits": 4,
+        "communication_qubits": 2,
+        "local_gate_capacity": 4
+      },
+      {
+        "id": 1,
+        "qubits": 4,
+        "communication_qubits": 2,
+        "local_gate_capacity": 4
+      },
+      {
+        "id": 2,
+        "qubits": 4,
+        "communication_qubits": 2,
+        "local_gate_capacity": 4
+      },
+      {
+        "id": 3,
+        "qubits": 4,
+        "communication_qubits": 2,
+        "local_gate_capacity": 4
+      }
+    ],
+    "links": [
+      {
+        "source": 0,
+        "target": 1,
+        "capacity": 11,
+        "latency": 12.542085784373898,
+        "fidelity": 0.9723002452579501,
+        "error_rate": 0.0014175267166176685,
+        "availability": 1.0,
+        "available": true
+      },
+      {
+        "source": 0,
+        "target": 2,
+        "capacity": 9,
+        "latency": 29.462436993326968,
+        "fidelity": 0.9870079708532946,
+        "error_rate": 0.00234775968660354,
+        "availability": 1.0,
+        "available": true
+      },
+      {
+        "source": 0,
+        "target": 3,
+        "capacity": 7,
+        "latency": 13.598191046873874,
+        "fidelity": 0.9891005296950373,
+        "error_rate": 0.00875101811960827,
+        "availability": 1.0,
+        "available": true
+      },
+      {
+        "source": 1,
+        "target": 3,
+        "capacity": 6,
+        "latency": 13.080844243522268,
+        "fidelity": 0.9711359741181493,
+        "error_rate": 0.007441774950158,
+        "availability": 1.0,
+        "available": true
+      },
+      {
+        "source": 2,
+        "target": 3,
+        "capacity": 7,
+        "latency": 10.538041689914579,
+        "fidelity": 0.9884886178149647,
+        "error_rate": 0.004206278122988313,
+        "availability": 1.0,
+        "available": true
+      }
+    ]
+  },
+  "initial_partition": {
+    "0": 1,
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 0,
+    "6": 0,
+    "7": 1
+  },
+  "initial_mapping": {
+    "0": {
+      "physical": "QPU1:p0",
+      "qpu": 1
+    },
+    "1": {
+      "physical": "QPU0:p0",
+      "qpu": 0
+    },
+    "2": {
+      "physical": "QPU0:p1",
+      "qpu": 0
+    },
+    "3": {
+      "physical": "QPU1:p1",
+      "qpu": 1
+    },
+    "4": {
+      "physical": "QPU1:p2",
+      "qpu": 1
+    },
+    "5": {
+      "physical": "QPU0:p2",
+      "qpu": 0
+    },
+    "6": {
+      "physical": "QPU0:p3",
+      "qpu": 0
+    },
+    "7": {
+      "physical": "QPU1:p3",
+      "qpu": 1
+    }
+  },
+  "routes": {
+    "8": {
+      "nodes": [
+        1,
+        0
+      ],
+      "hops": 1,
+      "latency": 12.542085784373898,
+      "fidelity": 0.9712763653628774
+    },
+    "10": {
+      "nodes": [
+        0,
+        1
+      ],
+      "hops": 1,
+      "latency": 12.542085784373898,
+      "fidelity": 0.9712763653628774
+    }
+  },
+  "initial_routes": {
+    "8": {
+      "nodes": [
+        1,
+        0
+      ],
+      "hops": 1,
+      "latency": 12.542085784373898,
+      "fidelity": 0.9712763653628774
+    },
+    "10": {
+      "nodes": [
+        0,
+        1
+      ],
+      "hops": 1,
+      "latency": 12.542085784373898,
+      "fidelity": 0.9712763653628774
+    }
+  },
+  "execution_windows": [
+    {
+      "index": 0,
+      "operation_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "remote": 0,
+      "local": 4,
+      "sync": 0,
+      "start": 0.0,
+      "end": 1.0,
+      "congestion_events": 0,
+      "reroutes": 0,
+      "deferrals": 0,
+      "moves": 0
+    },
+    {
+      "index": 1,
+      "operation_ids": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "remote": 0,
+      "local": 4,
+      "sync": 0,
+      "start": 1.0,
+      "end": 3.0,
+      "congestion_events": 0,
+      "reroutes": 0,
+      "deferrals": 0,
+      "moves": 0
+    },
+    {
+      "index": 2,
+      "operation_ids": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "remote": 2,
+      "local": 2,
+      "sync": 0,
+      "start": 3.0,
+      "end": 107.62625735312169,
+      "congestion_events": 2,
+      "reroutes": 0,
+      "deferrals": 0,
+      "moves": 0
+    },
+    {
+      "index": 3,
+      "operation_ids": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "remote": 0,
+      "local": 8,
+      "sync": 0,
+      "start": 5.0,
+      "end": 112.62625735312169,
+      "congestion_events": 0,
+      "reroutes": 0,
+      "deferrals": 0,
+      "moves": 0
+    }
+  ],
+  "scheduled_operations": [
+    {
+      "operation_id": 0,
+      "label": "H(q0)",
+      "gate_type": "h",
+      "kind": "local",
+      "logical_qubits": [
+        0
+      ],
+      "physical_qubits": [
+        "QPU1:p0"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 0,
+      "sequence": 0,
+      "ready_time": 0.0,
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        0
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 1,
+      "label": "H(q1)",
+      "gate_type": "h",
+      "kind": "local",
+      "logical_qubits": [
+        1
+      ],
+      "physical_qubits": [
+        "QPU0:p0"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 0,
+      "sequence": 1,
+      "ready_time": 0.0,
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        1
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 2,
+      "label": "H(q2)",
+      "gate_type": "h",
+      "kind": "local",
+      "logical_qubits": [
+        2
+      ],
+      "physical_qubits": [
+        "QPU0:p1"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 0,
+      "sequence": 2,
+      "ready_time": 0.0,
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        2
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 3,
+      "label": "H(q3)",
+      "gate_type": "h",
+      "kind": "local",
+      "logical_qubits": [
+        3
+      ],
+      "physical_qubits": [
+        "QPU1:p1"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 0,
+      "sequence": 3,
+      "ready_time": 0.0,
+      "start": 0.0,
+      "end": 1.0,
+      "duration": 1.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        3
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 4,
+      "label": "CX(q0,q4)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        0,
+        4
+      ],
+      "physical_qubits": [
+        "QPU1:p0",
+        "QPU1:p2"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 1,
+      "sequence": 4,
+      "ready_time": 1.0,
+      "start": 1.0,
+      "end": 3.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        4
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 5,
+      "label": "CX(q1,q5)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        1,
+        5
+      ],
+      "physical_qubits": [
+        "QPU0:p0",
+        "QPU0:p2"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 1,
+      "sequence": 5,
+      "ready_time": 1.0,
+      "start": 1.0,
+      "end": 3.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        5
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 6,
+      "label": "CX(q2,q6)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        2,
+        6
+      ],
+      "physical_qubits": [
+        "QPU0:p1",
+        "QPU0:p3"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 1,
+      "sequence": 6,
+      "ready_time": 1.0,
+      "start": 1.0,
+      "end": 3.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        6
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 7,
+      "label": "CX(q3,q7)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        3,
+        7
+      ],
+      "physical_qubits": [
+        "QPU1:p1",
+        "QPU1:p3"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 1,
+      "sequence": 7,
+      "ready_time": 1.0,
+      "start": 1.0,
+      "end": 3.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        7
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 8,
+      "label": "CX(q0,q5)",
+      "gate_type": "cx",
+      "kind": "remote",
+      "logical_qubits": [
+        0,
+        5
+      ],
+      "physical_qubits": [
+        "QPU1:p0",
+        "QPU0:p2"
+      ],
+      "qpus": [
+        1,
+        0
+      ],
+      "window": 2,
+      "sequence": 8,
+      "ready_time": 3.0,
+      "start": 3.0,
+      "end": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "parameters": [],
+      "clbits": [],
+      "route": [
+        1,
+        0
+      ],
+      "initial_route": [
+        1,
+        0
+      ],
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {
+        "t_epr": 62.542085784373896,
+        "t_swap": 0.0,
+        "t_gate": 42.08417156874779,
+        "total": 104.62625735312169,
+        "classical_latency": 12.542085784373898,
+        "epr_pairs": 1
+      },
+      "reservation_ids": [
+        8,
+        9,
+        10
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 9,
+      "label": "CX(q1,q6)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        1,
+        6
+      ],
+      "physical_qubits": [
+        "QPU0:p0",
+        "QPU0:p3"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 2,
+      "sequence": 9,
+      "ready_time": 3.0,
+      "start": 3.0,
+      "end": 5.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        11
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 10,
+      "label": "CX(q2,q7)",
+      "gate_type": "cx",
+      "kind": "remote",
+      "logical_qubits": [
+        2,
+        7
+      ],
+      "physical_qubits": [
+        "QPU0:p1",
+        "QPU1:p3"
+      ],
+      "qpus": [
+        0,
+        1
+      ],
+      "window": 2,
+      "sequence": 10,
+      "ready_time": 3.0,
+      "start": 3.0,
+      "end": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "parameters": [],
+      "clbits": [],
+      "route": [
+        0,
+        1
+      ],
+      "initial_route": [
+        0,
+        1
+      ],
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {
+        "t_epr": 62.542085784373896,
+        "t_swap": 0.0,
+        "t_gate": 42.08417156874779,
+        "total": 104.62625735312169,
+        "classical_latency": 12.542085784373898,
+        "epr_pairs": 1
+      },
+      "reservation_ids": [
+        12,
+        13,
+        14
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 11,
+      "label": "CX(q3,q4)",
+      "gate_type": "cx",
+      "kind": "local",
+      "logical_qubits": [
+        3,
+        4
+      ],
+      "physical_qubits": [
+        "QPU1:p1",
+        "QPU1:p2"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 2,
+      "sequence": 11,
+      "ready_time": 3.0,
+      "start": 3.0,
+      "end": 5.0,
+      "duration": 2.0,
+      "parameters": [],
+      "clbits": [],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        15
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 13,
+      "label": "Measure(q1)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        1
+      ],
+      "physical_qubits": [
+        "QPU0:p0"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 3,
+      "sequence": 12,
+      "ready_time": 5.0,
+      "start": 5.0,
+      "end": 10.0,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        1
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        17
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 15,
+      "label": "Measure(q3)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        3
+      ],
+      "physical_qubits": [
+        "QPU1:p1"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 3,
+      "sequence": 13,
+      "ready_time": 5.0,
+      "start": 5.0,
+      "end": 10.0,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        3
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        19
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 16,
+      "label": "Measure(q4)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        4
+      ],
+      "physical_qubits": [
+        "QPU1:p2"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 3,
+      "sequence": 14,
+      "ready_time": 5.0,
+      "start": 5.0,
+      "end": 10.0,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        4
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        20
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 18,
+      "label": "Measure(q6)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        6
+      ],
+      "physical_qubits": [
+        "QPU0:p3"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 3,
+      "sequence": 15,
+      "ready_time": 5.0,
+      "start": 5.0,
+      "end": 10.0,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        6
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        22
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 12,
+      "label": "Measure(q0)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        0
+      ],
+      "physical_qubits": [
+        "QPU1:p0"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 3,
+      "sequence": 16,
+      "ready_time": 107.62625735312169,
+      "start": 107.62625735312169,
+      "end": 112.62625735312169,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        0
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        16
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 14,
+      "label": "Measure(q2)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        2
+      ],
+      "physical_qubits": [
+        "QPU0:p1"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 3,
+      "sequence": 17,
+      "ready_time": 107.62625735312169,
+      "start": 107.62625735312169,
+      "end": 112.62625735312169,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        2
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        18
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 17,
+      "label": "Measure(q5)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        5
+      ],
+      "physical_qubits": [
+        "QPU0:p2"
+      ],
+      "qpus": [
+        0
+      ],
+      "window": 3,
+      "sequence": 18,
+      "ready_time": 107.62625735312169,
+      "start": 107.62625735312169,
+      "end": 112.62625735312169,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        5
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        21
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    },
+    {
+      "operation_id": 19,
+      "label": "Measure(q7)",
+      "gate_type": "measure",
+      "kind": "local",
+      "logical_qubits": [
+        7
+      ],
+      "physical_qubits": [
+        "QPU1:p3"
+      ],
+      "qpus": [
+        1
+      ],
+      "window": 3,
+      "sequence": 19,
+      "ready_time": 107.62625735312169,
+      "start": 107.62625735312169,
+      "end": 112.62625735312169,
+      "duration": 5.0,
+      "parameters": [],
+      "clbits": [
+        7
+      ],
+      "route": null,
+      "initial_route": null,
+      "rerouted": false,
+      "reroute_count": 0,
+      "timing": {},
+      "reservation_ids": [
+        23
+      ],
+      "condition": null,
+      "condition_clbits": [],
+      "deferred": false,
+      "defer_duration": 0.0,
+      "defer_retries": 0,
+      "defer_reason": ""
+    }
+  ],
+  "resource_reservations": [
+    {
+      "operation_id": 0,
+      "resource_id": "gate:1",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "duration": 1.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 0,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 1,
+      "resource_id": "gate:0",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "duration": 1.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 1,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 2,
+      "resource_id": "gate:0",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "duration": 1.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 2,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 3,
+      "resource_id": "gate:1",
+      "start_time": 0.0,
+      "end_time": 1.0,
+      "duration": 1.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 3,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 4,
+      "resource_id": "gate:1",
+      "start_time": 1.0,
+      "end_time": 3.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 4,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 5,
+      "resource_id": "gate:0",
+      "start_time": 1.0,
+      "end_time": 3.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 5,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 6,
+      "resource_id": "gate:0",
+      "start_time": 1.0,
+      "end_time": 3.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 6,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 7,
+      "resource_id": "gate:1",
+      "start_time": 1.0,
+      "end_time": 3.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 7,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 8,
+      "resource_id": "link:0-1",
+      "start_time": 3.0,
+      "end_time": 65.5420857843739,
+      "duration": 62.542085784373896,
+      "demand": 1,
+      "role": "EPR generation on link 0-1",
+      "reservation_id": 8,
+      "status": "committed",
+      "route": "1->0"
+    },
+    {
+      "operation_id": 8,
+      "resource_id": "comm:1",
+      "start_time": 3.0,
+      "end_time": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "demand": 1,
+      "role": "endpoint comm qubit(s) on QPU1",
+      "reservation_id": 9,
+      "status": "committed",
+      "route": "1->0"
+    },
+    {
+      "operation_id": 8,
+      "resource_id": "comm:0",
+      "start_time": 3.0,
+      "end_time": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "demand": 1,
+      "role": "endpoint comm qubit(s) on QPU0",
+      "reservation_id": 10,
+      "status": "committed",
+      "route": "1->0"
+    },
+    {
+      "operation_id": 9,
+      "resource_id": "gate:0",
+      "start_time": 3.0,
+      "end_time": 5.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 11,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 10,
+      "resource_id": "link:0-1",
+      "start_time": 3.0,
+      "end_time": 65.5420857843739,
+      "duration": 62.542085784373896,
+      "demand": 1,
+      "role": "EPR generation on link 0-1",
+      "reservation_id": 12,
+      "status": "committed",
+      "route": "0->1"
+    },
+    {
+      "operation_id": 10,
+      "resource_id": "comm:0",
+      "start_time": 3.0,
+      "end_time": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "demand": 1,
+      "role": "endpoint comm qubit(s) on QPU0",
+      "reservation_id": 13,
+      "status": "committed",
+      "route": "0->1"
+    },
+    {
+      "operation_id": 10,
+      "resource_id": "comm:1",
+      "start_time": 3.0,
+      "end_time": 107.62625735312169,
+      "duration": 104.62625735312169,
+      "demand": 1,
+      "role": "endpoint comm qubit(s) on QPU1",
+      "reservation_id": 14,
+      "status": "committed",
+      "route": "0->1"
+    },
+    {
+      "operation_id": 11,
+      "resource_id": "gate:1",
+      "start_time": 3.0,
+      "end_time": 5.0,
+      "duration": 2.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 15,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 13,
+      "resource_id": "gate:0",
+      "start_time": 5.0,
+      "end_time": 10.0,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 17,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 15,
+      "resource_id": "gate:1",
+      "start_time": 5.0,
+      "end_time": 10.0,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 19,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 16,
+      "resource_id": "gate:1",
+      "start_time": 5.0,
+      "end_time": 10.0,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 20,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 18,
+      "resource_id": "gate:0",
+      "start_time": 5.0,
+      "end_time": 10.0,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 22,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 12,
+      "resource_id": "gate:1",
+      "start_time": 107.62625735312169,
+      "end_time": 112.62625735312169,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 16,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 14,
+      "resource_id": "gate:0",
+      "start_time": 107.62625735312169,
+      "end_time": 112.62625735312169,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 18,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 17,
+      "resource_id": "gate:0",
+      "start_time": 107.62625735312169,
+      "end_time": 112.62625735312169,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU0",
+      "reservation_id": 21,
+      "status": "committed",
+      "route": null
+    },
+    {
+      "operation_id": 19,
+      "resource_id": "gate:1",
+      "start_time": 107.62625735312169,
+      "end_time": 112.62625735312169,
+      "duration": 5.0,
+      "demand": 1,
+      "role": "local gate on QPU1",
+      "reservation_id": 23,
+      "status": "committed",
+      "route": null
+    }
+  ],
+  "congestion_events": [
+    {
+      "event_id": 0,
+      "window": 2,
+      "time_start": 3.0,
+      "time_end": 107.62625735312169,
+      "peak_time": 3.0,
+      "resource": "comm:0",
+      "capacity": 2,
+      "previous_demand": 0,
+      "new_demand": 2.0,
+      "utilization": 1.0,
+      "trigger_threshold": 0.6,
+      "level": "SATURATED",
+      "hypothetical": true,
+      "affected_operations": [
+        8,
+        10
+      ],
+      "committed_contributors": [],
+      "action": "none (static routing)",
+      "explanation": "[window 2] projected SATURATED on comm:0 at t=3: demand 0 -> 2 of capacity 2 (U=1.00, trigger 0.60); pending operations [8, 10] contribute; committed contributors []; action: none (static routing)"
+    },
+    {
+      "event_id": 1,
+      "window": 2,
+      "time_start": 3.0,
+      "time_end": 107.62625735312169,
+      "peak_time": 3.0,
+      "resource": "comm:1",
+      "capacity": 2,
+      "previous_demand": 0,
+      "new_demand": 2.0,
+      "utilization": 1.0,
+      "trigger_threshold": 0.6,
+      "level": "SATURATED",
+      "hypothetical": true,
+      "affected_operations": [
+        8,
+        10
+      ],
+      "committed_contributors": [],
+      "action": "none (static routing)",
+      "explanation": "[window 2] projected SATURATED on comm:1 at t=3: demand 0 -> 2 of capacity 2 (U=1.00, trigger 0.60); pending operations [8, 10] contribute; committed contributors []; action: none (static routing)"
+    }
+  ],
+  "rerouting_events": [],
+  "rerouting_decisions": [],
+  "deferred_operations": [],
+  "reconsidered_operations": [],
+  "repartition_events": [],
+  "final_mapping": {
+    "0": {
+      "physical": "QPU1:p0",
+      "qpu": 1
+    },
+    "1": {
+      "physical": "QPU0:p0",
+      "qpu": 0
+    },
+    "2": {
+      "physical": "QPU0:p1",
+      "qpu": 0
+    },
+    "3": {
+      "physical": "QPU1:p1",
+      "qpu": 1
+    },
+    "4": {
+      "physical": "QPU1:p2",
+      "qpu": 1
+    },
+    "5": {
+      "physical": "QPU0:p2",
+      "qpu": 0
+    },
+    "6": {
+      "physical": "QPU0:p3",
+      "qpu": 0
+    },
+    "7": {
+      "physical": "QPU1:p3",
+      "qpu": 1
+    }
+  },
+  "final_execution_plan": {
+    "policy": "static",
+    "makespan": 112.62625735312169,
+    "operations": [
+      {
+        "operation_id": 0,
+        "label": "H(q0)",
+        "gate_type": "h",
+        "kind": "local",
+        "logical_qubits": [
+          0
+        ],
+        "physical_qubits": [
+          "QPU1:p0"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 0,
+        "sequence": 0,
+        "ready_time": 0.0,
+        "start": 0.0,
+        "end": 1.0,
+        "duration": 1.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          0
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 1,
+        "label": "H(q1)",
+        "gate_type": "h",
+        "kind": "local",
+        "logical_qubits": [
+          1
+        ],
+        "physical_qubits": [
+          "QPU0:p0"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 0,
+        "sequence": 1,
+        "ready_time": 0.0,
+        "start": 0.0,
+        "end": 1.0,
+        "duration": 1.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          1
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 2,
+        "label": "H(q2)",
+        "gate_type": "h",
+        "kind": "local",
+        "logical_qubits": [
+          2
+        ],
+        "physical_qubits": [
+          "QPU0:p1"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 0,
+        "sequence": 2,
+        "ready_time": 0.0,
+        "start": 0.0,
+        "end": 1.0,
+        "duration": 1.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          2
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 3,
+        "label": "H(q3)",
+        "gate_type": "h",
+        "kind": "local",
+        "logical_qubits": [
+          3
+        ],
+        "physical_qubits": [
+          "QPU1:p1"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 0,
+        "sequence": 3,
+        "ready_time": 0.0,
+        "start": 0.0,
+        "end": 1.0,
+        "duration": 1.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          3
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 4,
+        "label": "CX(q0,q4)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          0,
+          4
+        ],
+        "physical_qubits": [
+          "QPU1:p0",
+          "QPU1:p2"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 1,
+        "sequence": 4,
+        "ready_time": 1.0,
+        "start": 1.0,
+        "end": 3.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          4
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 5,
+        "label": "CX(q1,q5)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          1,
+          5
+        ],
+        "physical_qubits": [
+          "QPU0:p0",
+          "QPU0:p2"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 1,
+        "sequence": 5,
+        "ready_time": 1.0,
+        "start": 1.0,
+        "end": 3.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          5
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 6,
+        "label": "CX(q2,q6)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          2,
+          6
+        ],
+        "physical_qubits": [
+          "QPU0:p1",
+          "QPU0:p3"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 1,
+        "sequence": 6,
+        "ready_time": 1.0,
+        "start": 1.0,
+        "end": 3.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          6
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 7,
+        "label": "CX(q3,q7)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          3,
+          7
+        ],
+        "physical_qubits": [
+          "QPU1:p1",
+          "QPU1:p3"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 1,
+        "sequence": 7,
+        "ready_time": 1.0,
+        "start": 1.0,
+        "end": 3.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          7
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 8,
+        "label": "CX(q0,q5)",
+        "gate_type": "cx",
+        "kind": "remote",
+        "logical_qubits": [
+          0,
+          5
+        ],
+        "physical_qubits": [
+          "QPU1:p0",
+          "QPU0:p2"
+        ],
+        "qpus": [
+          1,
+          0
+        ],
+        "window": 2,
+        "sequence": 8,
+        "ready_time": 3.0,
+        "start": 3.0,
+        "end": 107.62625735312169,
+        "duration": 104.62625735312169,
+        "parameters": [],
+        "clbits": [],
+        "route": [
+          1,
+          0
+        ],
+        "initial_route": [
+          1,
+          0
+        ],
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {
+          "t_epr": 62.542085784373896,
+          "t_swap": 0.0,
+          "t_gate": 42.08417156874779,
+          "total": 104.62625735312169,
+          "classical_latency": 12.542085784373898,
+          "epr_pairs": 1
+        },
+        "reservation_ids": [
+          8,
+          9,
+          10
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 9,
+        "label": "CX(q1,q6)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          1,
+          6
+        ],
+        "physical_qubits": [
+          "QPU0:p0",
+          "QPU0:p3"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 2,
+        "sequence": 9,
+        "ready_time": 3.0,
+        "start": 3.0,
+        "end": 5.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          11
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 10,
+        "label": "CX(q2,q7)",
+        "gate_type": "cx",
+        "kind": "remote",
+        "logical_qubits": [
+          2,
+          7
+        ],
+        "physical_qubits": [
+          "QPU0:p1",
+          "QPU1:p3"
+        ],
+        "qpus": [
+          0,
+          1
+        ],
+        "window": 2,
+        "sequence": 10,
+        "ready_time": 3.0,
+        "start": 3.0,
+        "end": 107.62625735312169,
+        "duration": 104.62625735312169,
+        "parameters": [],
+        "clbits": [],
+        "route": [
+          0,
+          1
+        ],
+        "initial_route": [
+          0,
+          1
+        ],
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {
+          "t_epr": 62.542085784373896,
+          "t_swap": 0.0,
+          "t_gate": 42.08417156874779,
+          "total": 104.62625735312169,
+          "classical_latency": 12.542085784373898,
+          "epr_pairs": 1
+        },
+        "reservation_ids": [
+          12,
+          13,
+          14
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 11,
+        "label": "CX(q3,q4)",
+        "gate_type": "cx",
+        "kind": "local",
+        "logical_qubits": [
+          3,
+          4
+        ],
+        "physical_qubits": [
+          "QPU1:p1",
+          "QPU1:p2"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 2,
+        "sequence": 11,
+        "ready_time": 3.0,
+        "start": 3.0,
+        "end": 5.0,
+        "duration": 2.0,
+        "parameters": [],
+        "clbits": [],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          15
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 13,
+        "label": "Measure(q1)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          1
+        ],
+        "physical_qubits": [
+          "QPU0:p0"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 3,
+        "sequence": 12,
+        "ready_time": 5.0,
+        "start": 5.0,
+        "end": 10.0,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          1
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          17
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 15,
+        "label": "Measure(q3)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          3
+        ],
+        "physical_qubits": [
+          "QPU1:p1"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 3,
+        "sequence": 13,
+        "ready_time": 5.0,
+        "start": 5.0,
+        "end": 10.0,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          3
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          19
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 16,
+        "label": "Measure(q4)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          4
+        ],
+        "physical_qubits": [
+          "QPU1:p2"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 3,
+        "sequence": 14,
+        "ready_time": 5.0,
+        "start": 5.0,
+        "end": 10.0,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          4
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          20
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 18,
+        "label": "Measure(q6)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          6
+        ],
+        "physical_qubits": [
+          "QPU0:p3"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 3,
+        "sequence": 15,
+        "ready_time": 5.0,
+        "start": 5.0,
+        "end": 10.0,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          6
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          22
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 12,
+        "label": "Measure(q0)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          0
+        ],
+        "physical_qubits": [
+          "QPU1:p0"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 3,
+        "sequence": 16,
+        "ready_time": 107.62625735312169,
+        "start": 107.62625735312169,
+        "end": 112.62625735312169,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          0
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          16
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 14,
+        "label": "Measure(q2)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          2
+        ],
+        "physical_qubits": [
+          "QPU0:p1"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 3,
+        "sequence": 17,
+        "ready_time": 107.62625735312169,
+        "start": 107.62625735312169,
+        "end": 112.62625735312169,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          2
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          18
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 17,
+        "label": "Measure(q5)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          5
+        ],
+        "physical_qubits": [
+          "QPU0:p2"
+        ],
+        "qpus": [
+          0
+        ],
+        "window": 3,
+        "sequence": 18,
+        "ready_time": 107.62625735312169,
+        "start": 107.62625735312169,
+        "end": 112.62625735312169,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          5
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          21
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      },
+      {
+        "operation_id": 19,
+        "label": "Measure(q7)",
+        "gate_type": "measure",
+        "kind": "local",
+        "logical_qubits": [
+          7
+        ],
+        "physical_qubits": [
+          "QPU1:p3"
+        ],
+        "qpus": [
+          1
+        ],
+        "window": 3,
+        "sequence": 19,
+        "ready_time": 107.62625735312169,
+        "start": 107.62625735312169,
+        "end": 112.62625735312169,
+        "duration": 5.0,
+        "parameters": [],
+        "clbits": [
+          7
+        ],
+        "route": null,
+        "initial_route": null,
+        "rerouted": false,
+        "reroute_count": 0,
+        "timing": {},
+        "reservation_ids": [
+          23
+        ],
+        "condition": null,
+        "condition_clbits": [],
+        "deferred": false,
+        "defer_duration": 0.0,
+        "defer_retries": 0,
+        "defer_reason": ""
+      }
+    ],
+    "mapping_changes": [],
+    "initial_mapping": {
+      "0": {
+        "physical": "QPU1:p0",
+        "qpu": 1
+      },
+      "1": {
+        "physical": "QPU0:p0",
+        "qpu": 0
+      },
+      "2": {
+        "physical": "QPU0:p1",
+        "qpu": 0
+      },
+      "3": {
+        "physical": "QPU1:p1",
+        "qpu": 1
+      },
+      "4": {
+        "physical": "QPU1:p2",
+        "qpu": 1
+      },
+      "5": {
+        "physical": "QPU0:p2",
+        "qpu": 0
+      },
+      "6": {
+        "physical": "QPU0:p3",
+        "qpu": 0
+      },
+      "7": {
+        "physical": "QPU1:p3",
+        "qpu": 1
+      }
+    },
+    "final_mapping": {
+      "0": {
+        "physical": "QPU1:p0",
+        "qpu": 1
+      },
+      "1": {
+        "physical": "QPU0:p0",
+        "qpu": 0
+      },
+      "2": {
+        "physical": "QPU0:p1",
+        "qpu": 0
+      },
+      "3": {
+        "physical": "QPU1:p1",
+        "qpu": 1
+      },
+      "4": {
+        "physical": "QPU1:p2",
+        "qpu": 1
+      },
+      "5": {
+        "physical": "QPU0:p2",
+        "qpu": 0
+      },
+      "6": {
+        "physical": "QPU0:p3",
+        "qpu": 0
+      },
+      "7": {
+        "physical": "QPU1:p3",
+        "qpu": 1
+      }
+    }
+  },
+  "network_statistics": {
+    "backend": "sequence",
+    "runtime_seconds": 0.6869808150004246,
+    "events_processed": 56,
+    "operations_completed": 20,
+    "operations_unfinished": [],
+    "simulated_makespan": 112.626,
+    "planned_makespan": 112.62625735312169,
+    "max_timing_deviation": 0.0002573531216825131,
+    "mean_end_deviation": -7.720593650475393e-05,
+    "timing_mismatches": 0,
+    "early_operations": 0,
+    "late_operations": 0,
+    "mean_epr_fidelity": 0.9712763653628771,
+    "min_epr_fidelity": 0.9712763653628771,
+    "max_analytic_fidelity_error": 3.3306690738754696e-16,
+    "comm_peak_occupancy": {
+      "comm:0": 2,
+      "comm:1": 2
+    },
+    "link_peak_generation": {
+      "link:0-1": 2
+    },
+    "occupancy_violations": [],
+    "classical_messages": 4,
+    "qubit_transmissions": 2,
+    "epr_pairs_generated": 2,
+    "entanglement_swaps": 0,
+    "operations": [
+      {
+        "operation_id": 0,
+        "label": "H(q0)",
+        "kind": "local",
+        "planned_start": 0.0,
+        "planned_end": 1.0,
+        "simulated_start": 0.0,
+        "simulated_end": 1.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 1,
+        "label": "H(q1)",
+        "kind": "local",
+        "planned_start": 0.0,
+        "planned_end": 1.0,
+        "simulated_start": 0.0,
+        "simulated_end": 1.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 2,
+        "label": "H(q2)",
+        "kind": "local",
+        "planned_start": 0.0,
+        "planned_end": 1.0,
+        "simulated_start": 0.0,
+        "simulated_end": 1.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 3,
+        "label": "H(q3)",
+        "kind": "local",
+        "planned_start": 0.0,
+        "planned_end": 1.0,
+        "simulated_start": 0.0,
+        "simulated_end": 1.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 4,
+        "label": "CX(q0,q4)",
+        "kind": "local",
+        "planned_start": 1.0,
+        "planned_end": 3.0,
+        "simulated_start": 1.0,
+        "simulated_end": 3.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 5,
+        "label": "CX(q1,q5)",
+        "kind": "local",
+        "planned_start": 1.0,
+        "planned_end": 3.0,
+        "simulated_start": 1.0,
+        "simulated_end": 3.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 6,
+        "label": "CX(q2,q6)",
+        "kind": "local",
+        "planned_start": 1.0,
+        "planned_end": 3.0,
+        "simulated_start": 1.0,
+        "simulated_end": 3.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 7,
+        "label": "CX(q3,q7)",
+        "kind": "local",
+        "planned_start": 1.0,
+        "planned_end": 3.0,
+        "simulated_start": 1.0,
+        "simulated_end": 3.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 8,
+        "label": "CX(q0,q5)",
+        "kind": "remote",
+        "planned_start": 3.0,
+        "planned_end": 107.62625735312169,
+        "simulated_start": 3.0,
+        "simulated_end": 107.626,
+        "epr_fidelities": [
+          0.9712763653628771
+        ]
+      },
+      {
+        "operation_id": 9,
+        "label": "CX(q1,q6)",
+        "kind": "local",
+        "planned_start": 3.0,
+        "planned_end": 5.0,
+        "simulated_start": 3.0,
+        "simulated_end": 5.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 10,
+        "label": "CX(q2,q7)",
+        "kind": "remote",
+        "planned_start": 3.0,
+        "planned_end": 107.62625735312169,
+        "simulated_start": 3.0,
+        "simulated_end": 107.626,
+        "epr_fidelities": [
+          0.9712763653628771
+        ]
+      },
+      {
+        "operation_id": 11,
+        "label": "CX(q3,q4)",
+        "kind": "local",
+        "planned_start": 3.0,
+        "planned_end": 5.0,
+        "simulated_start": 3.0,
+        "simulated_end": 5.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 12,
+        "label": "Measure(q0)",
+        "kind": "local",
+        "planned_start": 107.62625735312169,
+        "planned_end": 112.62625735312169,
+        "simulated_start": 107.626,
+        "simulated_end": 112.626,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 13,
+        "label": "Measure(q1)",
+        "kind": "local",
+        "planned_start": 5.0,
+        "planned_end": 10.0,
+        "simulated_start": 5.0,
+        "simulated_end": 10.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 14,
+        "label": "Measure(q2)",
+        "kind": "local",
+        "planned_start": 107.62625735312169,
+        "planned_end": 112.62625735312169,
+        "simulated_start": 107.626,
+        "simulated_end": 112.626,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 15,
+        "label": "Measure(q3)",
+        "kind": "local",
+        "planned_start": 5.0,
+        "planned_end": 10.0,
+        "simulated_start": 5.0,
+        "simulated_end": 10.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 16,
+        "label": "Measure(q4)",
+        "kind": "local",
+        "planned_start": 5.0,
+        "planned_end": 10.0,
+        "simulated_start": 5.0,
+        "simulated_end": 10.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 17,
+        "label": "Measure(q5)",
+        "kind": "local",
+        "planned_start": 107.62625735312169,
+        "planned_end": 112.62625735312169,
+        "simulated_start": 107.626,
+        "simulated_end": 112.626,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 18,
+        "label": "Measure(q6)",
+        "kind": "local",
+        "planned_start": 5.0,
+        "planned_end": 10.0,
+        "simulated_start": 5.0,
+        "simulated_end": 10.0,
+        "epr_fidelities": []
+      },
+      {
+        "operation_id": 19,
+        "label": "Measure(q7)",
+        "kind": "local",
+        "planned_start": 107.62625735312169,
+        "planned_end": 112.62625735312169,
+        "simulated_start": 107.626,
+        "simulated_end": 112.626,
+        "epr_fidelities": []
+      }
+    ],
+    "events": [
+      {
+        "time": 0.0,
+        "operation_id": 0,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 0.0,
+        "operation_id": 1,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 0.0,
+        "operation_id": 2,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 0.0,
+        "operation_id": 3,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 0,
+        "event": "complete"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 1,
+        "event": "complete"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 2,
+        "event": "complete"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 3,
+        "event": "complete"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 4,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 5,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 6,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 1.0,
+        "operation_id": 7,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 4,
+        "event": "complete"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 5,
+        "event": "complete"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 6,
+        "event": "complete"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 7,
+        "event": "complete"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 8,
+        "event": "start",
+        "kind": "remote"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 9,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 10,
+        "event": "start",
+        "kind": "remote"
+      },
+      {
+        "time": 3.0,
+        "operation_id": 11,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 9,
+        "event": "complete"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 11,
+        "event": "complete"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 13,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 18,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 15,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 5.0,
+        "operation_id": 16,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 10.0,
+        "operation_id": 13,
+        "event": "complete"
+      },
+      {
+        "time": 10.0,
+        "operation_id": 18,
+        "event": "complete"
+      },
+      {
+        "time": 10.0,
+        "operation_id": 15,
+        "event": "complete"
+      },
+      {
+        "time": 10.0,
+        "operation_id": 16,
+        "event": "complete"
+      },
+      {
+        "time": 65.542,
+        "operation_id": 8,
+        "event": "hop_delivered",
+        "pair": 0,
+        "hop": "1-0"
+      },
+      {
+        "time": 65.542,
+        "operation_id": 8,
+        "event": "pair_ready",
+        "pair": 0,
+        "fidelity": 0.9712763653628771
+      },
+      {
+        "time": 65.542,
+        "operation_id": 10,
+        "event": "hop_delivered",
+        "pair": 0,
+        "hop": "0-1"
+      },
+      {
+        "time": 65.542,
+        "operation_id": 10,
+        "event": "pair_ready",
+        "pair": 0,
+        "fidelity": 0.9712763653628771
+      },
+      {
+        "time": 107.626,
+        "operation_id": 8,
+        "event": "complete"
+      },
+      {
+        "time": 107.626,
+        "operation_id": 10,
+        "event": "complete"
+      },
+      {
+        "time": 107.626,
+        "operation_id": 12,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 107.626,
+        "operation_id": 17,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 107.626,
+        "operation_id": 14,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 107.626,
+        "operation_id": 19,
+        "event": "start",
+        "kind": "local"
+      },
+      {
+        "time": 112.626,
+        "operation_id": 12,
+        "event": "complete"
+      },
+      {
+        "time": 112.626,
+        "operation_id": 17,
+        "event": "complete"
+      },
+      {
+        "time": 112.626,
+        "operation_id": 14,
+        "event": "complete"
+      },
+      {
+        "time": 112.626,
+        "operation_id": 19,
+        "event": "complete"
+      }
+    ]
+  },
+  "runtime_statistics": null,
+  "quantum_results": {
+    "validation": {
+      "performed": true,
+      "passed": true,
+      "method": "exact original vs sampled routed (matrix_product_state)",
+      "level": "simulation",
+      "tvd": 0.0302734375,
+      "threshold": 0.09656855050579737,
+      "shots": 4096,
+      "original_distribution": {
+        "00000000": 0.06249999999999996,
+        "00001111": 0.06249999999999996,
+        "00110001": 0.06249999999999996,
+        "00111110": 0.06249999999999996,
+        "01010011": 0.06249999999999996,
+        "01011100": 0.06249999999999996,
+        "01100010": 0.06249999999999996,
+        "01101101": 0.06249999999999996,
+        "10010111": 0.06249999999999996,
+        "10011000": 0.06249999999999996,
+        "10100110": 0.06249999999999996,
+        "10101001": 0.06249999999999996,
+        "11000100": 0.06249999999999996,
+        "11001011": 0.06249999999999996,
+        "11110101": 0.06249999999999996,
+        "11111010": 0.06249999999999996
+      },
+      "routed_distribution": {
+        "00000000": 0.057373046875,
+        "00001111": 0.06005859375,
+        "00110001": 0.0673828125,
+        "00111110": 0.06201171875,
+        "01010011": 0.069091796875,
+        "01011100": 0.059326171875,
+        "01100010": 0.06494140625,
+        "01101101": 0.069091796875,
+        "10010111": 0.062744140625,
+        "10011000": 0.05419921875,
+        "10100110": 0.05712890625,
+        "10101001": 0.067138671875,
+        "11000100": 0.065673828125,
+        "11001011": 0.064208984375,
+        "11110101": 0.0595703125,
+        "11111010": 0.06005859375
+      },
+      "reason": "",
+      "compositional": null
+    },
+    "routed_qubits": 10,
+    "routed_epr_pairs": 2,
+    "notes": [
+      "EPR generation is modelled as an ideal Bell-pair preparation between communication qubits (H+CX); all other protocol steps are local + classical feed-forward."
+    ]
+  },
+  "metrics": {
+    "policy": "static",
+    "total_operations": 20,
+    "single_qubit_operations": 4,
+    "two_qubit_operations": 8,
+    "measurement_operations": 8,
+    "remote_operations": 2,
+    "local_operations": 18,
+    "scheduling_windows": 4,
+    "congestion_events": 2,
+    "congestion_events_by_level": {
+      "SATURATED": 2
+    },
+    "peak_utilization": 1.0,
+    "projected_peak_utilization": 1.0,
+    "average_utilization": 0.6529673399899522,
+    "rerouted_operations": 0,
+    "reroute_actions": 0,
+    "capacity_reroutes": 0,
+    "reroute_rate": 0.0,
+    "reconsidered_operations": 0,
+    "rejected_reroute_evaluations": 0,
+    "deferred_operations": 0,
+    "total_defer_time": 0,
+    "mean_defer_time": 0.0,
+    "max_queue_length": 0,
+    "total_latency": 209.25251470624337,
+    "routing_overhead_hops": 0.0,
+    "routing_overhead_latency": 0.0,
+    "makespan": 112.62625735312169,
+    "execution_time": 112.62625735312169,
+    "nominal_critical_path": 10.0,
+    "capacity_violations": 0,
+    "projected_capacity_violations": 0,
+    "repartition_events": 0,
+    "moved_qubits": 0,
+    "epr_pairs_consumed": 2,
+    "mean_route_fidelity": 0.9712763653628774,
+    "min_route_fidelity": 0.9712763653628774,
+    "route_cache_hits": 2,
+    "route_cache_misses": 2,
+    "netsim_backend": "sequence",
+    "netsim_runtime_seconds": 0.6869808150004246,
+    "netsim_simulated_makespan": 112.626,
+    "netsim_events_processed": 56,
+    "netsim_mean_epr_fidelity": 0.9712763653628771,
+    "netsim_min_epr_fidelity": 0.9712763653628771,
+    "netsim_max_analytic_fidelity_error": 3.3306690738754696e-16,
+    "netsim_timing_mismatches": 0,
+    "netsim_max_timing_deviation": 0.0002573531216825131,
+    "netsim_early_operations": 0,
+    "netsim_late_operations": 0,
+    "netsim_mean_end_deviation": -7.720593650475393e-05,
+    "netsim_classical_messages": 4,
+    "netsim_qubit_transmissions": 2,
+    "netsim_entanglement_swaps": 0,
+    "netsim_occupancy_violations": 0,
+    "validation_performed": true,
+    "validation_passed": true,
+    "validation_tvd": 0.0302734375,
+    "time_parsing_s": 0.00038146799943206133,
+    "time_communication_graph_s": 0.00017238399959751405,
+    "time_partitioning_s": 0.00042249499983881833,
+    "time_dag_s": 0.00032274700060952455,
+    "time_mapping_s": 2.515699998184573e-05,
+    "time_routing_s": 0.00018435700076224748,
+    "time_scheduling_s": 0.000505040999087214,
+    "time_congestion_analysis_s": 7.73860001572757e-05,
+    "time_rerouting_s": 4.195899873593589e-05,
+    "time_qiskit_validation_s": 0.9230896789995313,
+    "time_network_simulation_s": 0.6869808150004246
+  },
+  "stage_seconds": {
+    "parsing": 0.00038146799943206133,
+    "communication_graph": 0.00017238399959751405,
+    "partitioning": 0.00042249499983881833,
+    "dag": 0.00032274700060952455,
+    "mapping": 2.515699998184573e-05,
+    "routing": 0.00018435700076224748,
+    "scheduling": 0.000505040999087214,
+    "congestion_analysis": 7.73860001572757e-05,
+    "rerouting": 4.195899873593589e-05,
+    "qiskit_validation": 0.9230896789995313,
+    "network_simulation": 0.6869808150004246
+  },
+  "seed_streams": {
+    "transpiler": 3501435845,
+    "topology": 295198988,
+    "partition": 2662928612,
+    "dynamics": 3611890580,
+    "qiskit": 1002513539,
+    "network_simulation": 311146951
+  },
+  "notes": []
+}

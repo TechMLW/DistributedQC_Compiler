@@ -1,0 +1,22 @@
+# Explicit topology file (network.topology: file). Links are undirected resources.
+defaults:
+  qubits: 4
+  communication_qubits: 2
+  fidelity: 0.98
+qpus:
+  - {id: 0, qubits: 4, communication_qubits: 3}
+  - {id: 1}
+  - {id: 2}
+  - {id: 3}
+  - {id: 4}
+  - {id: 5}
+links:
+  - {source: 0, target: 1, capacity: 4, latency: 10}
+  - {source: 1, target: 2, capacity: 6, latency: 12}
+  - {source: 2, target: 3, capacity: 4, latency: 8}
+  - {source: 3, target: 4, capacity: 8, latency: 15}
+  - {source: 4, target: 5, capacity: 4, latency: 9}
+  - {source: 5, target: 0, capacity: 6, latency: 11}
+  - {source: 1, target: 4, capacity: 2, latency: 20, error_rate: 0.01}
+  # a maintenance window during which the link is unavailable
+  - {source: 0, target: 3, capacity: 3, latency: 14, capacity_windows: [{start: 200, end: 400, capacity: 0}]}

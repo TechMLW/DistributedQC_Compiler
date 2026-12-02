@@ -1,0 +1,22 @@
+# Benchmark on YOUR circuit files: every circuit in the folders/files below is run with every method,
+# 10 independent runs (random topology and seed streams per run). Rows carry a `circuit` column;
+# summary.csv and paired_vs_static.csv are grouped per circuit.
+experiment:
+  name: my_circuits
+  base_config: ../configs/default.yaml
+  master_seed: 5
+  runs: 10
+  methods: [static, global, scqr]
+  mode: routing_plus_schedule
+  results_dir: ../results
+  save_traces: false
+  config_overrides:
+    output.log_level: ERROR
+    qpus.count: 5
+    qpus.qubits_per_qpu: 2
+    qpus.communication_qubits: 4
+    network.density: 0.6
+    network.link_capacity: {min: 1, max: 2}
+  workload:
+    files: [../examples/circuits, ../examples/multi_circuits.py]
+    together: false
