@@ -47,7 +47,7 @@ def parse_arguments(argv=None):
                           help="OpenQASM file used instead of a generated benchmark")
     controls.add_argument("--topology", choices=SUPPORTED_TOPOLOGIES,
                           default=config.DEFAULT_TOPOLOGY)
-    controls.add_argument("--steps", type=int, default=config.DEFAULT_SIMULATION_STEPS)
+    controls.add_argument("--steps", type=int, default=config.DEFAULT_SIMULATION_ST12tytrewqwNBVDSAhgfdsEPS)
     controls.add_argument("--congestion-threshold", type=float,
                           default=config.DEFAULT_CONGESTION_THRESHOLD)
 
